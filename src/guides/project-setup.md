@@ -15,7 +15,7 @@ Add this to the repository's `AGENTS.md` or `CLAUDE.md`, with the project's own 
 ```markdown
 ## Compendium
 
-This project's strategy, research, design, architecture and operations knowledge is in Compendium, the `knowledge-base` MCP server, project `my-project`.
+This project's strategy, research, design, architecture and operations knowledge is in the `compendium` MCP server, project `my-project`.
 
 - Before starting: call `get_project_overview`, then search for the subject you are working on. Check Decisions before proposing a new direction.
 - After finishing: save decisions and lasting knowledge there, updating existing documents where possible. Never store secrets.

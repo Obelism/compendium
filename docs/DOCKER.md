@@ -47,13 +47,13 @@ Use an origin from `APP_ORIGINS` plus `/mcp`.
 Claude Code:
 
 ```sh
-claude mcp add --transport http --scope user knowledge-base http://localhost:8420/mcp
+claude mcp add --transport http --scope user compendium http://localhost:8420/mcp
 ```
 
 OpenCode:
 
 ```sh
-opencode mcp add knowledge-base --global --url http://localhost:8420/mcp
+opencode mcp add compendium --global --url http://localhost:8420/mcp
 ```
 
 or in `opencode.json`:
@@ -62,7 +62,7 @@ or in `opencode.json`:
 {
 	"mcp": {
 		"servers": {
-			"knowledge-base": {
+			"compendium": {
 				"type": "remote",
 				"url": "http://localhost:8420/mcp",
 			},
