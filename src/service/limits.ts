@@ -1,0 +1,35 @@
+export const MAX_REQUEST_BYTES = 2 * 1024 * 1024
+export const MAX_BODY_BYTES = 500 * 1024
+// D1 rows end at 2 MB
+export const MAX_DOCUMENT_BYTES = 1_000_000
+export const MAX_FIELDS_BYTES = 500_000
+export const SORT_KEY_MAX = 200
+export const QUERY_BODY_BYTES = 200 * 1024
+export const MAX_TITLE = 300
+export const MAX_NAME = 100
+export const MAX_DESCRIPTION = 2000
+export const MAX_FIELDS = 50
+export const MAX_OPTIONS = 100
+export const MAX_TEXT_VALUE = 10_000
+export const MAX_RELATIONS = 200
+export const MAX_TAGS = 30
+export const MAX_TAG = 50
+export const MAX_EDITS = 100
+export const MAX_DEPTH = 8
+
+export const LIST_DEFAULT = 50
+export const LIST_MAX = 200
+export const SEARCH_DEFAULT = 20
+export const SEARCH_MAX = 50
+export const QUERY_BODY_MAX = 20
+export const REVISIONS_MAX = 100
+export const AUTOSAVE_WINDOW_MINUTES = 10
+export const BACKLINKS_MAX = 50
+export const RECENT_DEFAULT = 30
+export const RECENT_MAX = 100
+export const TREE_FOLDERS_MAX = 500
+export const TREE_COLLECTIONS_MAX = 200
+export const TREE_DOCUMENTS_MAX = 2000
+export const RECENT_DOCUMENTS = 15
+export const SYNC_IDS_MAX = 500
+export const SYNC_BATCH_BYTES = 2 * 1024 * 1024

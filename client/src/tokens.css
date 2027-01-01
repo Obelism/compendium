@@ -1,0 +1,90 @@
+:root {
+	color-scheme: light dark;
+
+	--paper: #f2f0ec;
+	--panel: #ffffff;
+	--subtle: #faf9f7;
+	--wash: rgba(23, 22, 20, 0.06);
+	--actions: #e8e5df;
+	--control: #f2f0ec;
+	--ink: #171614;
+	--soft: #44403c;
+	--muted: #69645e;
+	--hairline: #ece9e4;
+	--border-soft: #dcd8d1;
+	--border: #8a847c;
+	--accent: #d4821e;
+	--focus: #b06200;
+	--negative: #b82e2e;
+	--warning: #965800;
+	--scrim: rgba(23, 22, 20, 0.32);
+	--shadow: rgba(23, 22, 20, 0.16);
+
+	--tint-coral: #fbd9cb;
+	--tint-coral-ink: #7a2e14;
+	--tint-butter: #f8e9b0;
+	--tint-butter-ink: #6b4e07;
+	--tint-lilac: #ebddf5;
+	--tint-lilac-ink: #5b2a86;
+	--tint-sky: #d7e6fa;
+	--tint-sky-ink: #1e3a8a;
+	--tint-mint: #d3ecda;
+	--tint-mint-ink: #14532d;
+
+	--sans:
+		'Geist', 'Geist Fallback Arial', 'Geist Fallback Roboto', ui-sans-serif,
+		system-ui, sans-serif;
+	--serif:
+		'Geist Serif', 'Geist Serif Fallback Times', 'Geist Serif Fallback Noto',
+		Georgia, serif;
+	--wordmark:
+		'Instrument Serif', 'Instrument Serif Fallback Times',
+		'Instrument Serif Fallback Noto', Georgia, serif;
+	--mono:
+		'Geist Mono', 'Geist Mono Fallback Courier', ui-monospace, Menlo, monospace;
+
+	--radius-chip: 8px;
+	--radius-control: 10px;
+	--radius-field: 12px;
+	--radius-tile: 14px;
+	--radius-card: 16px;
+	--radius-menu: 18px;
+	--radius-sheet: 20px;
+	--radius-dialog: 24px;
+	--radius-full: 999px;
+
+	--gap: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--paper: #0d0c0b;
+		--panel: #1d1b19;
+		--subtle: #211f1d;
+		--wash: rgba(242, 240, 236, 0.06);
+		--actions: #2d2b28;
+		--control: #2d2b28;
+		--ink: #f2f0ec;
+		--soft: #d6d2cc;
+		--muted: #a09a92;
+		--hairline: #2c2a27;
+		--border-soft: #403d39;
+		--border: #706c66;
+		--focus: #d4821e;
+		--negative: #f06e6e;
+		--warning: #e6a03c;
+		--scrim: rgba(0, 0, 0, 0.55);
+		--shadow: rgba(0, 0, 0, 0.45);
+
+		--tint-coral: #5c2e1e;
+		--tint-coral-ink: #fbc4ac;
+		--tint-butter: #544214;
+		--tint-butter-ink: #f5de8c;
+		--tint-lilac: #463060;
+		--tint-lilac-ink: #dec8f2;
+		--tint-sky: #223a62;
+		--tint-sky-ink: #bad4f8;
+		--tint-mint: #1e4a2e;
+		--tint-mint-ink: #b0e2be;
+	}
+}

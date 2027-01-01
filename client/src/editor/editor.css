@@ -1,0 +1,676 @@
+/* Lines pad 12px so the active line can extend past the text */
+.kb-editor {
+	margin-inline: -12px;
+	color: var(--ink);
+}
+
+.kb-editor .cm-editor {
+	background: transparent;
+}
+
+.kb-editor .cm-editor.cm-focused {
+	outline: none;
+}
+
+.kb-editor .cm-editor .cm-scroller {
+	overflow: visible;
+	font-family: var(--sans);
+	font-size: 16px;
+	line-height: 1.65;
+}
+
+.kb-editor .cm-editor .cm-content {
+	min-width: 0;
+	padding: 0 0 48px;
+	caret-color: var(--accent);
+}
+
+.kb-editor .cm-editor .cm-line {
+	padding: 1px 12px;
+	border-radius: 8px;
+	overflow-wrap: anywhere;
+}
+
+.kb-editor .cm-editor .cm-line.cm-kb-active {
+	background: var(--subtle);
+}
+
+.kb-editor .cm-line.cm-kb-blank {
+	line-height: 1.1;
+}
+
+.kb-editor .cm-placeholder {
+	color: var(--muted);
+}
+
+.kb-editor .cm-kb-mark,
+.kb-editor .cm-kb-mark * {
+	color: var(--muted);
+	font-family: var(--mono);
+	font-weight: 400;
+	font-style: normal;
+	text-decoration: none;
+}
+
+.kb-editor .cm-line.cm-kb-heading {
+	padding-top: 10px;
+	padding-bottom: 2px;
+	font-weight: 500;
+	line-height: 1.45;
+	letter-spacing: -0.01em;
+}
+
+.kb-editor .cm-line.cm-kb-h1 {
+	font-size: 26px;
+}
+
+.kb-editor .cm-line.cm-kb-h2 {
+	font-size: 22px;
+}
+
+.kb-editor .cm-line.cm-kb-h3 {
+	font-size: 18px;
+}
+
+.kb-editor .cm-line.cm-kb-h4 {
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.kb-editor .cm-line.cm-kb-h5,
+.kb-editor .cm-line.cm-kb-h6 {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.kb-editor .cm-line.cm-kb-h6 {
+	color: var(--muted);
+}
+
+.kb-editor .cm-kb-em,
+.kb-editor em {
+	font-style: italic;
+}
+
+.kb-editor .cm-kb-strong,
+.kb-editor strong {
+	font-weight: 600;
+}
+
+.kb-editor .cm-kb-del,
+.kb-editor del {
+	text-decoration: line-through;
+}
+
+.kb-editor .cm-kb-inline-code,
+.kb-editor td code,
+.kb-editor th code {
+	padding: 0.1em 0.3em;
+	border-radius: 6px;
+	background: var(--control);
+	font-family: var(--mono);
+	font-size: 0.875em;
+}
+
+.kb-editor .cm-kb-link {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: var(--muted);
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
+.kb-editor :is(a, button, input):focus-visible,
+.kb-toolbar button:focus-visible,
+.kb-editor [contenteditable='false']:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+
+.kb-editor .cm-line.cm-kb-quote {
+	color: var(--soft);
+	border-radius: 0;
+	background-image: linear-gradient(var(--border-soft), var(--border-soft));
+	background-repeat: no-repeat;
+	background-position: 12px 0;
+	background-size: 3px 100%;
+	padding-left: 28px;
+}
+
+.kb-editor .cm-line.cm-kb-li-1 {
+	--editor-indent: 12px;
+}
+
+.kb-editor .cm-line.cm-kb-li-2 {
+	--editor-indent: 36px;
+}
+
+.kb-editor .cm-line.cm-kb-li-3 {
+	--editor-indent: 60px;
+}
+
+.kb-editor .cm-line.cm-kb-li-4 {
+	--editor-indent: 84px;
+}
+
+.kb-editor .cm-line.cm-kb-li-5 {
+	--editor-indent: 108px;
+}
+
+.kb-editor .cm-line.cm-kb-li-6 {
+	--editor-indent: 132px;
+}
+
+.kb-editor .cm-line:is(.cm-kb-li, .cm-kb-li-more) {
+	--editor-marker: 17px;
+}
+
+.kb-editor .cm-line.cm-kb-task-item:is(.cm-kb-li, .cm-kb-li-more) {
+	--editor-marker: 26px;
+}
+
+.kb-editor .cm-line.cm-kb-num-2:is(.cm-kb-li, .cm-kb-li-more) {
+	--editor-marker: calc(2ch + 6px);
+}
+
+.kb-editor .cm-line.cm-kb-num-3:is(.cm-kb-li, .cm-kb-li-more) {
+	--editor-marker: calc(3ch + 6px);
+}
+
+.kb-editor .cm-line.cm-kb-num-4:is(.cm-kb-li, .cm-kb-li-more) {
+	--editor-marker: calc(4ch + 6px);
+}
+
+.kb-editor .cm-line.cm-kb-num-5:is(.cm-kb-li, .cm-kb-li-more) {
+	--editor-marker: calc(5ch + 6px);
+}
+
+.kb-editor .cm-editor .cm-line:is(.cm-kb-li, .cm-kb-li-more) {
+	padding-left: calc(var(--editor-indent) + var(--editor-marker));
+}
+
+.kb-editor .cm-line.cm-kb-li {
+	padding-top: 4px;
+	padding-bottom: 4px;
+	text-indent: calc(-1 * var(--editor-marker));
+}
+
+.kb-editor .cm-kb-marker {
+	display: inline-block;
+	width: var(--editor-marker);
+	text-indent: 0;
+	white-space: nowrap;
+}
+
+.kb-editor .cm-kb-bullet::before {
+	content: '';
+	display: inline-block;
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: var(--muted);
+	vertical-align: middle;
+}
+
+.kb-editor .cm-kb-number {
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.kb-editor .cm-kb-task input {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	vertical-align: -2px;
+	accent-color: var(--ink);
+	cursor: pointer;
+}
+
+.kb-editor .cm-kb-task input:disabled {
+	cursor: default;
+}
+
+.kb-editor .cm-line.cm-kb-done {
+	color: var(--muted);
+}
+
+.kb-editor .cm-kb-rule {
+	display: inline-block;
+	width: 100%;
+	height: 1px;
+	background: var(--border-soft);
+	vertical-align: middle;
+}
+
+.kb-editor .cm-editor .cm-line.cm-kb-code {
+	position: relative;
+	padding: 0 24px;
+	border-radius: 0;
+	background: var(--subtle);
+	font-family: var(--mono);
+	font-size: 13px;
+	line-height: 1.7;
+	white-space: pre-wrap;
+}
+
+.kb-editor .cm-editor .cm-line.cm-kb-code-first {
+	padding-top: 8px;
+	border-radius: 10px 10px 0 0;
+	padding-right: 84px;
+}
+
+.kb-editor .cm-editor .cm-line.cm-kb-code-last {
+	padding-bottom: 8px;
+	border-radius: 0 0 10px 10px;
+}
+
+.kb-editor .cm-editor .cm-line.cm-kb-code-first.cm-kb-code-last {
+	border-radius: 10px;
+}
+
+.kb-editor .cm-editor .cm-line.cm-kb-code.cm-kb-active {
+	background: var(--control);
+}
+
+.kb-editor .cm-line.cm-kb-fence {
+	color: var(--muted);
+}
+
+.kb-editor .cm-kb-copy {
+	position: absolute;
+	z-index: 1;
+	top: 4px;
+	right: 18px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font: 12px var(--sans);
+	color: var(--muted);
+	user-select: none;
+}
+
+.kb-editor .cm-kb-copy button {
+	padding: 2px 10px;
+	border: 1px solid var(--hairline);
+	border-radius: 8px;
+	background: var(--panel);
+	color: var(--soft);
+	font: inherit;
+	cursor: pointer;
+}
+
+.kb-editor .cm-line.cm-kb-definition {
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.kb-editor .cm-line.cm-kb-table-source {
+	font-family: var(--mono);
+	font-size: 13px;
+}
+
+/* Padding, not margins, so CodeMirror measures it */
+.kb-editor .cm-kb-table {
+	padding: 6px 12px;
+}
+
+.kb-editor .cm-kb-table-scroll {
+	overflow-x: auto;
+	border: 1px solid var(--hairline);
+	border-radius: 16px;
+}
+
+.kb-editor table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+	line-height: 1.45;
+	white-space: normal;
+}
+
+.kb-editor :is(th, td) {
+	min-width: 7em;
+	max-width: 26em;
+	padding: 11px 16px;
+	text-align: left;
+	vertical-align: top;
+	overflow-wrap: break-word;
+	cursor: text;
+}
+
+.kb-editor th {
+	background: var(--subtle);
+	color: var(--muted);
+	font-weight: 500;
+}
+
+.kb-editor td {
+	border-top: 1px solid var(--hairline);
+}
+
+.kb-editor .cm-kb-cell-label {
+	display: none;
+}
+
+.kb-editor .cm-editor .cm-panels {
+	z-index: 5;
+	border: 0;
+	background: transparent;
+	color: var(--ink);
+}
+
+.kb-editor .cm-editor .cm-panel.cm-search {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0 12px 8px;
+	padding: 8px 44px 8px 8px;
+	border: 1px solid var(--hairline);
+	border-radius: 14px;
+	background: var(--panel);
+	box-shadow: 0 12px 32px var(--shadow);
+	font: 13px var(--sans);
+}
+
+.kb-editor .cm-panel.cm-search br {
+	display: none;
+}
+
+.kb-editor .cm-editor .cm-panel.cm-search :is(.cm-textfield, .cm-button) {
+	margin: 0;
+	padding: 6px 10px;
+	border: 1px solid var(--border-soft);
+	border-radius: 10px;
+	background: var(--panel);
+	color: var(--ink);
+	font: inherit;
+}
+
+.kb-editor .cm-panel.cm-search label {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--muted);
+}
+
+.kb-editor .cm-editor .cm-panel.cm-search [name='close'] {
+	position: absolute;
+	top: 6px;
+	right: 12px;
+	width: 32px;
+	height: 32px;
+	color: var(--ink);
+	font-size: 18px;
+}
+
+.kb-editor .cm-editor .cm-searchMatch {
+	background: rgb(212 130 30 / 0.22);
+}
+
+.kb-editor .cm-editor .cm-searchMatch-selected {
+	background: rgb(212 130 30 / 0.45);
+}
+
+.kb-editor .cm-editor .cm-kb-popup {
+	z-index: 20;
+	box-sizing: border-box;
+	width: min(300px, calc(100vw - 16px));
+	margin-top: 6px;
+	padding: 6px;
+	border: 1px solid var(--hairline);
+	border-radius: 18px;
+	background: var(--panel);
+	box-shadow: 0 12px 32px var(--shadow);
+	color: var(--ink);
+	font: 14px/1.45 var(--sans);
+}
+
+.kb-editor .cm-editor .cm-kb-picker {
+	width: min(380px, calc(100vw - 16px));
+}
+
+.kb-editor .cm-kb-popup ul {
+	max-height: 264px;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.kb-editor .cm-kb-picker input {
+	box-sizing: border-box;
+	width: 100%;
+	margin-bottom: 4px;
+	padding: 8px 12px;
+	border: 1px solid var(--border-soft);
+	border-radius: 12px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+}
+
+.kb-editor .cm-kb-option {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 40px;
+	padding: 0 12px;
+	border-radius: 12px;
+	cursor: pointer;
+}
+
+.kb-editor .cm-kb-option[aria-selected='true'] {
+	background: var(--control);
+}
+
+.kb-editor .cm-kb-option-label {
+	flex: 1;
+	overflow: hidden;
+	font-weight: 500;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.kb-editor .cm-kb-option-hint {
+	color: var(--muted);
+	font: 12px var(--mono);
+}
+
+.kb-editor .cm-kb-status:not(:empty) {
+	display: block;
+	padding: 6px 12px;
+	color: var(--muted);
+}
+
+.cm-kb-icon {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.kb-toolbar {
+	position: fixed;
+	right: 0;
+	left: 0;
+	z-index: 30;
+	display: flex;
+	justify-content: space-around;
+	padding: 3px 4px;
+	border-top: 1px solid var(--hairline);
+	background: var(--panel);
+	color: var(--ink);
+}
+
+/* iOS shows the page around its bars, between this and the keyboard */
+.kb-toolbar::after {
+	content: '';
+	position: absolute;
+	top: 100%;
+	right: 0;
+	left: 0;
+	height: 50vh;
+	background: inherit;
+}
+
+.kb-toolbar button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: inherit;
+	font: 18px var(--sans);
+	touch-action: manipulation;
+}
+
+.kb-toolbar button:active {
+	background: var(--actions);
+}
+
+@media (width < 640px) {
+	.kb-editor .cm-editor .cm-scroller {
+		font-size: 17px;
+	}
+
+	.kb-editor table,
+	.kb-editor tbody,
+	.kb-editor tr,
+	.kb-editor td {
+		display: block;
+	}
+
+	.kb-editor thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.kb-editor tr {
+		padding: 12px 16px;
+	}
+
+	.kb-editor tr + tr {
+		border-top: 1px solid var(--hairline);
+	}
+
+	.kb-editor td {
+		min-width: 0;
+		max-width: none;
+		padding: 2px 0;
+		border: 0;
+		color: var(--soft);
+		font-size: 15px;
+		/* Column alignment means nothing once stacked */
+		text-align: left !important;
+	}
+
+	.kb-editor .cm-kb-cell-label {
+		display: inline;
+		margin-right: 8px;
+		color: var(--muted);
+		font-size: 13px;
+		font-weight: 400;
+	}
+
+	.kb-editor td:empty {
+		display: none;
+	}
+
+	.kb-editor td:first-child {
+		color: var(--ink);
+		font-size: 16px;
+		font-weight: 500;
+	}
+}
+
+/* Under the sticky page head, which CodeMirror's own layers would cover */
+.kb-editor .cm-layer.kb-selections,
+.kb-editor .cm-layer.kb-carets {
+	z-index: 1 !important;
+	pointer-events: none;
+}
+
+/* Tints the backgrounds under the text, and leaves the text as it is */
+.kb-editor .kb-selections {
+	contain: none;
+	mix-blend-mode: multiply;
+}
+
+.kb-selection {
+	background: var(--tint);
+}
+
+.kb-caret {
+	width: 2px;
+	background: var(--tint-ink);
+}
+
+.kb-caret-name {
+	position: absolute;
+	bottom: 100%;
+	left: 0;
+	padding: 1px 6px;
+	border-radius: 6px 6px 6px 0;
+	background: var(--tint-ink);
+	color: var(--panel);
+	font: 600 11px/1.4 var(--sans);
+	white-space: nowrap;
+	opacity: 0;
+	animation: kb-caret-name 2s;
+}
+
+.kb-caret.below .kb-caret-name {
+	top: 100%;
+	bottom: auto;
+	border-radius: 0 6px 6px;
+}
+
+.kb-caret.flipped .kb-caret-name {
+	right: 0;
+	left: auto;
+	border-radius: 6px 6px 0;
+}
+
+.kb-caret.below.flipped .kb-caret-name {
+	border-radius: 6px 0 6px 6px;
+}
+
+.kb-caret.hovered .kb-caret-name {
+	opacity: 1;
+	animation: none;
+}
+
+@keyframes kb-caret-name {
+	0%,
+	75% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	.kb-editor .kb-selections {
+		mix-blend-mode: screen;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kb-caret-name {
+		animation-timing-function: step-end;
+	}
+}

@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+dist/
+coverage/
+.dev.vars
+.env*
+!.env.example
+!.dev.vars.example
+*.key
+/instances.jsonc
+/wrangler.*.json
+.DS_Store
+/data/*
+!/data/.gitkeep

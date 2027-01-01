@@ -1,0 +1,4 @@
+worker-configuration.d.ts
+package-lock.json
+docker/package-lock.json
+data/

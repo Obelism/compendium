@@ -1,0 +1,124 @@
+.margin {
+	position: sticky;
+	top: 64px;
+	align-self: start;
+	display: flex;
+	flex-direction: column;
+	gap: 32px;
+	max-height: calc(100dvh - 88px);
+	/* Room for focus outlines inside the scroll box */
+	margin: 59px -4px 0;
+	padding: 4px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.margin > * {
+	flex: none;
+}
+
+.content.document:has(> .margin-details) {
+	grid-template-rows: 1fr auto;
+}
+
+.margin-details {
+	border-top: 1px solid var(--hairline);
+}
+
+.margin-details summary {
+	padding: 12px 0;
+	color: var(--muted);
+	font-size: 0.8125rem;
+	cursor: pointer;
+}
+
+.margin-details > div {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	padding-bottom: 12px;
+}
+
+.margin-section {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	color: var(--soft);
+	font-size: 0.8125rem;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+
+.margin-section h2 {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.75rem;
+	line-height: 1.45;
+}
+
+.margin-section ul {
+	display: flex;
+	flex-direction: column;
+	align-self: stretch;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.margin-section a {
+	display: block;
+	text-decoration: none;
+}
+
+.margin-section button {
+	display: block;
+	width: 100%;
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 2px;
+	background: none;
+	color: inherit;
+	font-size: inherit;
+	font-weight: 400;
+	line-height: inherit;
+	text-align: left;
+	white-space: normal;
+}
+
+.margin-section .margin-more {
+	width: auto;
+	color: var(--muted);
+	font-size: 0.75rem;
+}
+
+.margin-note {
+	display: block;
+	margin-top: 1px;
+	color: var(--muted);
+	font-size: 0.75rem;
+}
+
+.margin-outline button[aria-current] {
+	color: var(--ink);
+	font-weight: 500;
+}
+
+@media (hover: hover) {
+	.margin-section :is(a, button):hover {
+		color: var(--ink);
+		text-decoration: underline;
+	}
+
+	.margin-section button:hover:enabled {
+		background: none;
+	}
+}
+
+@media (pointer: coarse) {
+	.margin-section ul {
+		gap: 16px;
+	}
+}

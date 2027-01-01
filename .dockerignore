@@ -1,0 +1,11 @@
+# Allow list: env files, .git and data can never reach the image
+*
+!package.json
+!package-lock.json
+!wrangler.jsonc
+!vite.config.ts
+!client
+!src
+!migrations
+!docker
+docker/node_modules

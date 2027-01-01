@@ -1,0 +1,353 @@
+/* The second column is the margin beside the text */
+.content.document {
+	display: grid;
+	flex: 1 0 auto;
+	grid-template-columns: minmax(0, 680px);
+	justify-content: center;
+}
+
+@media (min-width: 900px) {
+	.content.document {
+		max-width: none;
+	}
+}
+
+@media (min-width: 1378px) {
+	.content.document {
+		grid-template-columns: 680px 208px;
+		column-gap: 72px;
+		padding-left: 88px;
+	}
+}
+
+.document-column {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+}
+
+.document-column > .notice {
+	margin: 0;
+}
+
+.document-column > .document-conflict {
+	position: sticky;
+	top: 56px;
+	z-index: 3;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.document-kept summary {
+	cursor: pointer;
+}
+
+.document-kept textarea {
+	display: block;
+	width: 100%;
+	margin: 8px 0;
+}
+
+.document-head {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.document-title {
+	display: grid;
+	font: 400 2.625rem/1.1 var(--serif);
+	letter-spacing: -0.02em;
+}
+
+.document-title::after,
+.document-title textarea {
+	grid-area: 1 / 1;
+	min-width: 0;
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	font: inherit;
+	letter-spacing: inherit;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.document-title::after {
+	content: attr(data-value) ' ';
+	visibility: hidden;
+}
+
+.document-title textarea {
+	overflow: hidden;
+	border-radius: 0;
+	background: none;
+	resize: none;
+}
+
+.document-title textarea:focus-visible {
+	outline: none;
+}
+
+.document-meta,
+.document-tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.document-meta .muted {
+	font-size: 0.8125rem;
+}
+
+.document-tags {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.document-tags:empty {
+	display: none;
+}
+
+.document-tags .chip {
+	gap: 4px;
+	overflow-wrap: anywhere;
+}
+
+.document-tags .chip button {
+	margin-right: -4px;
+	border: 0;
+	color: var(--muted);
+}
+
+.document-tags button {
+	position: relative;
+	min-height: 26px;
+}
+
+.document-tags .add-tag {
+	padding: 0 8px;
+	white-space: nowrap;
+	color: var(--muted);
+	font-size: 0.8125rem;
+	font-weight: 400;
+}
+
+/* Padding and border, so the label lines up with the text */
+.document-tags li:first-child:has(> .add-tag) {
+	margin-left: -9px;
+}
+
+@media (pointer: coarse) {
+	/* Taller hit area than it looks */
+	.document-tags button::after {
+		content: '';
+		position: absolute;
+		inset: -9px -4px;
+	}
+}
+
+.document-tags input:not([type='checkbox']) {
+	width: 9rem;
+	min-height: 26px;
+	height: 26px;
+	padding: 0 8px;
+	border-color: var(--border-soft);
+	border-radius: var(--radius-chip);
+}
+
+.document-properties .properties {
+	margin: 0;
+}
+
+.document-properties .properties > div {
+	display: grid;
+	grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr);
+	gap: 16px;
+	align-items: center;
+	min-height: 36px;
+	padding: 1px 0;
+}
+
+.document-properties dt {
+	overflow-wrap: anywhere;
+	font-size: 0.8125rem;
+}
+
+.document-properties dd {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	margin: 0 0 0 -8px;
+	font-size: 0.875rem;
+}
+
+.document-properties dd > :is(input:not([type='checkbox']), select),
+.document-properties .chips select {
+	min-width: 10rem;
+	min-height: 32px;
+	padding: 0 8px;
+	border-color: transparent;
+	border-radius: var(--radius-control);
+	background-color: transparent;
+}
+
+.document-properties dd > input:is([type='text'], [type='url']) {
+	flex: 1;
+}
+
+@media (hover: hover) {
+	.document-properties
+		dd
+		> :is(input:not([type='checkbox']), select):hover:enabled,
+	.document-properties .chips select:hover:enabled {
+		border-color: var(--border-soft);
+	}
+}
+
+.document-properties dd > :is(input, select):focus,
+.document-properties .chips select:focus {
+	border-color: var(--border);
+	background-color: var(--panel);
+}
+
+.document-properties dd > input[type='checkbox'],
+.document-properties dd > .chips {
+	margin-left: 8px;
+}
+
+.document-loading .markdown {
+	font-size: 1rem;
+}
+
+.document-loading .markdown > :first-child {
+	margin-top: 0;
+}
+
+.document-loading .markdown p {
+	margin: 0 0 1.25rem;
+}
+
+@media (width < 640px) {
+	.document-loading .markdown {
+		font-size: 1.0625rem;
+	}
+}
+
+/* Laid out like the editor it stands in for */
+.document-plain {
+	display: block;
+	width: calc(100% + 24px);
+	margin-inline: -12px;
+	field-sizing: content;
+	min-height: 8lh;
+	padding: 1px 12px;
+	border: 0;
+	outline: 0;
+	resize: none;
+	background: none;
+	color: inherit;
+	font: 1rem / 1.65 var(--sans);
+}
+
+@media (width < 640px) {
+	.document-plain {
+		font-size: 1.0625rem;
+	}
+}
+
+.document-tail {
+	flex: 1;
+	min-height: 64px;
+	margin-top: -20px;
+	cursor: text;
+}
+
+.save-status {
+	color: var(--muted);
+	font-size: 0.8125rem;
+	white-space: nowrap;
+}
+
+/* Keeps the preview in view below; the padding holds the pulled-out buttons */
+.revisions {
+	max-height: 35dvh;
+	margin-left: -19px;
+	padding: 4px 4px 4px 19px;
+	overflow-y: auto;
+}
+
+.revisions li > button {
+	margin-left: -15px;
+}
+
+.revisions button[aria-pressed='true'] {
+	background: var(--control);
+}
+
+.toasts {
+	position: fixed;
+	bottom: 24px;
+	left: 50%;
+	z-index: 6;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	width: max-content;
+	max-width: calc(100vw - 32px);
+	translate: -50% 0;
+}
+
+/* a passing note waits for the notice that stays */
+.app:has(.toasts.unsaved .toast) .toasts:not(.unsaved) {
+	display: none;
+}
+
+.toast {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 12px;
+	padding: 10px 16px;
+	border: 1px solid var(--hairline);
+	border-radius: var(--radius-field);
+	background: var(--panel);
+	box-shadow: 0 8px 28px var(--shadow);
+	font-size: 0.8125rem;
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 899px) {
+	.document-column {
+		gap: 18px;
+	}
+
+	.document-title {
+		font-size: 2.125rem;
+		line-height: 1.12;
+	}
+
+	.toasts {
+		bottom: calc(92px + env(safe-area-inset-bottom));
+	}
+
+	.app:has(.cm-content:focus) .bottombar {
+		display: none;
+	}
+}
+
+/* The app's table borders would cut through the editor's stacked rows */
+@media (width < 640px) {
+	.kb-editor tbody td {
+		border: 0;
+	}
+}

@@ -1,0 +1,288 @@
+@font-face {
+	font-family: 'Geist';
+	font-style: normal;
+	font-weight: 400 900;
+	src: url('./fonts/Geist-core.woff2') format('woff2');
+	font-display: swap;
+	unicode-range:
+		U+0020-007E, U+00A0, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+
+@font-face {
+	font-family: 'Geist';
+	font-style: normal;
+	font-weight: 400 900;
+	src: url('./fonts/Geist-ext.woff2') format('woff2');
+	font-display: swap;
+	unicode-range:
+		U+00A1-00AC, U+00AE-0113, U+0116-012B, U+012E-0137, U+0139-013E,
+		U+0141-0148, U+014A-014D, U+0150-017E, U+0192, U+0219, U+021B, U+02D9-02DA,
+		U+03C0, U+1E83, U+2020, U+2022, U+2039-203A, U+20AC, U+2122, U+2190-2193,
+		U+2197, U+21B3, U+21B5, U+2202, U+2206, U+2211-2212, U+221A, U+221E, U+222B,
+		U+2248, U+2260, U+2264-2265, U+25CF;
+}
+
+@font-face {
+	font-family: 'Geist Mono';
+	font-style: normal;
+	font-weight: 400 900;
+	src: url('./fonts/GeistMono-core.woff2') format('woff2');
+	font-display: swap;
+	unicode-range:
+		U+0020-007E, U+00A0, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+
+@font-face {
+	font-family: 'Geist Mono';
+	font-style: normal;
+	font-weight: 400 900;
+	src: url('./fonts/GeistMono-ext.woff2') format('woff2');
+	font-display: swap;
+	unicode-range:
+		U+00A1-00AC, U+00AE-0113, U+0116-012B, U+012E-0131, U+0134-0137,
+		U+0139-013E, U+0141-0148, U+014A-014D, U+0150-017E, U+0192, U+0219, U+021B,
+		U+02D9-02DA, U+03C0, U+1E83, U+2020, U+2022, U+2039-203A, U+20AC, U+2122,
+		U+2190-2193, U+2197, U+21B3, U+21B5, U+2202, U+2206, U+2211-2212, U+221A,
+		U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+2500, U+2502, U+250C, U+2510,
+		U+2514, U+2518, U+25CF;
+}
+
+@font-face {
+	font-family: 'Geist Serif';
+	font-style: normal;
+	font-weight: 400;
+	src: url('./fonts/GeistSerif-core.woff2') format('woff2');
+	font-display: swap;
+	unicode-range:
+		U+0020-005D, U+005F-007E, U+00A0, U+2013-2014, U+2018-2019, U+201C-201D,
+		U+2026;
+}
+
+@font-face {
+	font-family: 'Geist Serif';
+	font-style: normal;
+	font-weight: 400;
+	src: url('./fonts/GeistSerif-ext.woff2') format('woff2');
+	font-display: swap;
+	unicode-range:
+		U+00A1, U+00A5-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8, U+00BA-00BB,
+		U+00BF-0113, U+0116-012B, U+012E-0137, U+0139-013E, U+0141-0148,
+		U+014C-014D, U+0150-0165, U+0168-017E, U+0219, U+021B, U+02D9-02DA, U+1E83,
+		U+2020, U+2022, U+2039-203A, U+20AC, U+2122, U+2190-2193, U+2212, U+222B;
+}
+
+@font-face {
+	font-family: 'Instrument Serif';
+	font-style: normal;
+	font-weight: 400;
+	src: url('./fonts/InstrumentSerif-core.woff2') format('woff2');
+	font-display: swap;
+	unicode-range:
+		U+0020-007E, U+00A0, U+2013-2014, U+2018-2019, U+201C-201D, U+2026;
+}
+
+@font-face {
+	font-family: 'Instrument Serif';
+	font-style: normal;
+	font-weight: 400;
+	src: url('./fonts/InstrumentSerif-ext.woff2') format('woff2');
+	font-display: swap;
+	unicode-range:
+		U+00A1-00A3, U+00A5, U+00A7-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8,
+		U+00BA-00BB, U+00BF-0107, U+010A-0113, U+0116-011B, U+011E-0123,
+		U+0126-0127, U+012A-012B, U+012E-0133, U+0136-0137, U+0139-013E,
+		U+0141-0148, U+014A-014D, U+0150-015B, U+015E-0161, U+0164-0165,
+		U+016A-017E, U+0219, U+021B, U+02D9-02DA, U+1E83, U+2022, U+2039-203A,
+		U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+	font-family: 'Geist Fallback Arial';
+	font-style: normal;
+	font-weight: 100 549;
+	src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+	unicode-range:
+		U+0020-007E, U+00A0, U+2013-2014, U+2018-2019, U+201C-201D, U+2026,
+		U+00A1-00AC, U+00AE-0113, U+0116-012B, U+012E-0137, U+0139-013E,
+		U+0141-0148, U+014A-014D, U+0150-017E, U+0192, U+0219, U+021B, U+02D9-02DA,
+		U+03C0, U+1E83, U+2020, U+2022, U+2039-203A, U+20AC, U+2122, U+2190-2193,
+		U+2197, U+21B3, U+21B5, U+2202, U+2206, U+2211-2212, U+221A, U+221E, U+222B,
+		U+2248, U+2260, U+2264-2265, U+25CF;
+	size-adjust: 104.7553%;
+	ascent-override: 95.9379%;
+	descent-override: 28.1609%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Geist Fallback Arial';
+	font-style: normal;
+	font-weight: 550 900;
+	src:
+		local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+	unicode-range:
+		U+0020-007E, U+00A0, U+2013-2014, U+2018-2019, U+201C-201D, U+2026,
+		U+00A1-00AC, U+00AE-0113, U+0116-012B, U+012E-0137, U+0139-013E,
+		U+0141-0148, U+014A-014D, U+0150-017E, U+0192, U+0219, U+021B, U+02D9-02DA,
+		U+03C0, U+1E83, U+2020, U+2022, U+2039-203A, U+20AC, U+2122, U+2190-2193,
+		U+2197, U+21B3, U+21B5, U+2202, U+2206, U+2211-2212, U+221A, U+221E, U+222B,
+		U+2248, U+2260, U+2264-2265, U+25CF;
+	size-adjust: 104.7553%;
+	ascent-override: 95.9379%;
+	descent-override: 28.1609%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Geist Fallback Roboto';
+	font-style: normal;
+	font-weight: 100 549;
+	src: local('Roboto'), local('Roboto Regular'), local('Roboto-Regular');
+	unicode-range:
+		U+0020-007E, U+00A0, U+2013-2014, U+2018-2019, U+201C-201D, U+2026,
+		U+00A1-00AC, U+00AE-0113, U+0116-012B, U+012E-0137, U+0139-013E,
+		U+0141-0148, U+014A-014D, U+0150-017E, U+0192, U+0219, U+021B, U+02D9-02DA,
+		U+03C0, U+1E83, U+2020, U+2022, U+2039-203A, U+20AC, U+2122, U+2190-2193,
+		U+2197, U+21B3, U+21B5, U+2202, U+2206, U+2211-2212, U+221A, U+221E, U+222B,
+		U+2248, U+2260, U+2264-2265, U+25CF;
+	size-adjust: 104.9853%;
+	ascent-override: 95.7277%;
+	descent-override: 28.0992%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Geist Fallback Roboto';
+	font-style: normal;
+	font-weight: 550 900;
+	src: local('Roboto Bold'), local('Roboto-Bold');
+	unicode-range:
+		U+0020-007E, U+00A0, U+2013-2014, U+2018-2019, U+201C-201D, U+2026,
+		U+00A1-00AC, U+00AE-0113, U+0116-012B, U+012E-0137, U+0139-013E,
+		U+0141-0148, U+014A-014D, U+0150-017E, U+0192, U+0219, U+021B, U+02D9-02DA,
+		U+03C0, U+1E83, U+2020, U+2022, U+2039-203A, U+20AC, U+2122, U+2190-2193,
+		U+2197, U+21B3, U+21B5, U+2202, U+2206, U+2211-2212, U+221A, U+221E, U+222B,
+		U+2248, U+2260, U+2264-2265, U+25CF;
+	size-adjust: 104.9853%;
+	ascent-override: 95.7277%;
+	descent-override: 28.0992%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Geist Serif Fallback Times';
+	font-style: normal;
+	font-weight: 400;
+	src:
+		local('Times New Roman'), local('TimesNewRomanPSMT'),
+		local('Liberation Serif');
+	unicode-range:
+		U+0020-005D, U+005F-007E, U+00A0, U+2013-2014, U+2018-2019, U+201C-201D,
+		U+2026, U+00A1, U+00A5-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8, U+00BA-00BB,
+		U+00BF-0113, U+0116-012B, U+012E-0137, U+0139-013E, U+0141-0148,
+		U+014C-014D, U+0150-0165, U+0168-017E, U+0219, U+021B, U+02D9-02DA, U+1E83,
+		U+2020, U+2022, U+2039-203A, U+20AC, U+2122, U+2190-2193, U+2212, U+222B;
+	size-adjust: 114.9538%;
+	ascent-override: 87.4264%;
+	descent-override: 25.6625%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Geist Serif Fallback Noto';
+	font-style: normal;
+	font-weight: 400;
+	src:
+		local('Noto Serif'), local('Noto Serif Regular'), local('NotoSerif-Regular');
+	unicode-range:
+		U+0020-005D, U+005F-007E, U+00A0, U+2013-2014, U+2018-2019, U+201C-201D,
+		U+2026, U+00A1, U+00A5-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8, U+00BA-00BB,
+		U+00BF-0113, U+0116-012B, U+012E-0137, U+0139-013E, U+0141-0148,
+		U+014C-014D, U+0150-0165, U+0168-017E, U+0219, U+021B, U+02D9-02DA, U+1E83,
+		U+2020, U+2022, U+2039-203A, U+20AC, U+2122, U+2190-2193, U+2212, U+222B;
+	size-adjust: 97.0894%;
+	ascent-override: 103.5128%;
+	descent-override: 30.3844%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Instrument Serif Fallback Times';
+	font-style: normal;
+	font-weight: 400;
+	src:
+		local('Times New Roman'), local('TimesNewRomanPSMT'),
+		local('Liberation Serif');
+	unicode-range:
+		U+0020-007E, U+00A0, U+2013-2014, U+2018-2019, U+201C-201D, U+2026,
+		U+00A1-00A3, U+00A5, U+00A7-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8,
+		U+00BA-00BB, U+00BF-0107, U+010A-0113, U+0116-011B, U+011E-0123,
+		U+0126-0127, U+012A-012B, U+012E-0133, U+0136-0137, U+0139-013E,
+		U+0141-0148, U+014A-014D, U+0150-015B, U+015E-0161, U+0164-0165,
+		U+016A-017E, U+0219, U+021B, U+02D9-02DA, U+1E83, U+2022, U+2039-203A,
+		U+20AC, U+2122, U+2212;
+	size-adjust: 83.9385%;
+	ascent-override: 117.9435%;
+	descent-override: 36.9318%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Instrument Serif Fallback Noto';
+	font-style: normal;
+	font-weight: 400;
+	src:
+		local('Noto Serif'), local('Noto Serif Regular'), local('NotoSerif-Regular');
+	unicode-range:
+		U+0020-007E, U+00A0, U+2013-2014, U+2018-2019, U+201C-201D, U+2026,
+		U+00A1-00A3, U+00A5, U+00A7-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8,
+		U+00BA-00BB, U+00BF-0107, U+010A-0113, U+0116-011B, U+011E-0123,
+		U+0126-0127, U+012A-012B, U+012E-0133, U+0136-0137, U+0139-013E,
+		U+0141-0148, U+014A-014D, U+0150-015B, U+015E-0161, U+0164-0165,
+		U+016A-017E, U+0219, U+021B, U+02D9-02DA, U+1E83, U+2022, U+2039-203A,
+		U+20AC, U+2122, U+2212;
+	size-adjust: 70.894%;
+	ascent-override: 139.6452%;
+	descent-override: 43.7273%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Geist Mono Fallback Courier';
+	font-style: normal;
+	font-weight: 100 549;
+	src: local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono');
+	unicode-range:
+		U+0020-007E, U+00A0, U+2013-2014, U+2018-2019, U+201C-201D, U+2026,
+		U+00A1-00AC, U+00AE-0113, U+0116-012B, U+012E-0131, U+0134-0137,
+		U+0139-013E, U+0141-0148, U+014A-014D, U+0150-017E, U+0192, U+0219, U+021B,
+		U+02D9-02DA, U+03C0, U+1E83, U+2020, U+2022, U+2039-203A, U+20AC, U+2122,
+		U+2190-2193, U+2197, U+21B3, U+21B5, U+2202, U+2206, U+2211-2212, U+221A,
+		U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+2500, U+2502, U+250C, U+2510,
+		U+2514, U+2518, U+25CF;
+	size-adjust: 99.9837%;
+	ascent-override: 100.5164%;
+	descent-override: 29.5048%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Geist Mono Fallback Courier';
+	font-style: normal;
+	font-weight: 550 900;
+	src:
+		local('Courier New Bold'), local('CourierNewPS-BoldMT'),
+		local('Liberation Mono Bold');
+	unicode-range:
+		U+0020-007E, U+00A0, U+2013-2014, U+2018-2019, U+201C-201D, U+2026,
+		U+00A1-00AC, U+00AE-0113, U+0116-012B, U+012E-0131, U+0134-0137,
+		U+0139-013E, U+0141-0148, U+014A-014D, U+0150-017E, U+0192, U+0219, U+021B,
+		U+02D9-02DA, U+03C0, U+1E83, U+2020, U+2022, U+2039-203A, U+20AC, U+2122,
+		U+2190-2193, U+2197, U+21B3, U+21B5, U+2202, U+2206, U+2211-2212, U+221A,
+		U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+2500, U+2502, U+250C, U+2510,
+		U+2514, U+2518, U+25CF;
+	size-adjust: 99.9837%;
+	ascent-override: 100.5164%;
+	descent-override: 29.5048%;
+	line-gap-override: 0%;
+}

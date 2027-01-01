@@ -1,0 +1,40 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "knowledge-base",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-11",
+	"compatibility_flags": ["nodejs_compat"],
+	// src/guides imports its Markdown as text
+	"rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+	"workers_dev": false,
+	"preview_urls": false,
+	"build": { "command": "npm run build:client", "watch_dir": "client" },
+	"dev": { "port": 8421 },
+	"assets": {
+		"directory": "./dist/client",
+		"binding": "ASSETS",
+		"run_worker_first": true,
+		"html_handling": "none",
+	},
+	"observability": { "enabled": true },
+	"durable_objects": { "bindings": [{ "name": "LIVE", "class_name": "Live" }] },
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Live"] }],
+	// For local development; deployed instances are in instances.jsonc
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "knowledge-base",
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "migrations",
+		},
+	],
+	"vars": {
+		"INSTANCE_NAME": "Compendium",
+		"AUTH_MODE": "access",
+		"OWNER_NAME": "owner",
+		"APP_ORIGINS": "",
+		"ACCESS_TEAM_DOMAIN": "",
+		"ACCESS_AUD": "",
+		"DEV_USER_EMAIL": "",
+	},
+}

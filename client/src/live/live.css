@@ -1,0 +1,214 @@
+.people {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.people li {
+	display: flex;
+}
+
+.people li + li {
+	margin-left: 4px;
+}
+
+/* people overlap, agents stay whole */
+.people .person + .person {
+	margin-left: -4px;
+}
+
+.avatar {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border-radius: var(--radius-full);
+	/* the ring that parts overlapping ones */
+	box-shadow: 0 0 0 2px var(--panel);
+	font-size: 10.5px;
+	font-weight: 600;
+	line-height: 1;
+	user-select: none;
+}
+
+/* the size of the avatar, whatever the pointer */
+.people button.follow {
+	position: relative;
+	display: inline-flex;
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius-full);
+	background: none;
+}
+
+/* two rings: one to part it from the avatar */
+.people button.follow[aria-pressed='true'] .avatar,
+.people button.follow.ringed .avatar {
+	box-shadow:
+		0 0 0 2px var(--panel),
+		0 0 0 4px var(--tint-ink);
+}
+
+.people button.follow[aria-pressed='true'] {
+	z-index: 1;
+}
+
+/* no wider: they would overlap */
+@media (pointer: coarse) {
+	.people button.follow::after {
+		content: '';
+		position: absolute;
+		inset: -9px 2px;
+	}
+}
+
+.follow-frame {
+	position: fixed;
+	z-index: 3;
+	border: 2px solid var(--tint-ink);
+	border-radius: var(--radius-menu);
+	pointer-events: none;
+}
+
+.follow-pill {
+	position: absolute;
+	top: 60px;
+	left: 50%;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: max-content;
+	max-width: calc(100% - 24px);
+	padding: 2px 4px 2px 12px;
+	translate: -50% 0;
+	border: 1px solid var(--tint-ink);
+	border-radius: var(--radius-full);
+	background: var(--panel);
+	box-shadow: 0 8px 28px var(--shadow);
+	font-size: 0.8125rem;
+	white-space: nowrap;
+	pointer-events: auto;
+}
+
+.follow-pill button {
+	position: relative;
+	min-height: 28px;
+	padding: 0 10px;
+	border: 0;
+}
+
+@media (pointer: coarse) {
+	.follow-pill button::after {
+		content: '';
+		position: absolute;
+		inset: -8px 0;
+	}
+}
+
+:is(.avatar, .follow, .follow-frame, .kb-caret, .kb-selection).coral {
+	--tint: var(--tint-coral);
+	--tint-ink: var(--tint-coral-ink);
+}
+
+:is(.avatar, .follow, .follow-frame, .kb-caret, .kb-selection).butter {
+	--tint: var(--tint-butter);
+	--tint-ink: var(--tint-butter-ink);
+}
+
+:is(.avatar, .follow, .follow-frame, .kb-caret, .kb-selection).lilac {
+	--tint: var(--tint-lilac);
+	--tint-ink: var(--tint-lilac-ink);
+}
+
+:is(.avatar, .follow, .follow-frame, .kb-caret, .kb-selection).sky {
+	--tint: var(--tint-sky);
+	--tint-ink: var(--tint-sky-ink);
+}
+
+:is(.avatar, .follow, .follow-frame, .kb-caret, .kb-selection).mint {
+	--tint: var(--tint-mint);
+	--tint-ink: var(--tint-mint-ink);
+}
+
+.avatar.person {
+	background: var(--tint);
+	color: var(--tint-ink);
+}
+
+.avatar.agent {
+	border-radius: var(--radius-chip);
+	background: var(--ink);
+	color: var(--panel);
+}
+
+.avatar.more {
+	background: var(--actions);
+	color: var(--soft);
+}
+
+.avatar.editing {
+	z-index: 1;
+}
+
+.avatar.editing::after {
+	content: '';
+	position: absolute;
+	right: -2px;
+	bottom: -2px;
+	width: 7px;
+	height: 7px;
+	border: 2px solid var(--panel);
+	border-radius: var(--radius-full);
+	background: var(--accent);
+	animation: avatar-editing 1.6s ease-in-out infinite;
+}
+
+@keyframes avatar-editing {
+	50% {
+		opacity: 0.35;
+	}
+}
+
+/* the top bar's colour on phones */
+@media (max-width: 899px) {
+	.follow-frame {
+		border-radius: 0;
+	}
+
+	/* above the bottom bar, clear of the title */
+	.follow-pill {
+		position: fixed;
+		top: auto;
+		bottom: calc(92px + env(safe-area-inset-bottom));
+	}
+
+	/* the bar is gone then, and the toolbar sits on the keyboard */
+	.app:has(.cm-content:focus) .follow-pill {
+		bottom: calc(
+			max(0px, 100% - var(--viewport-height, 100%) - var(--viewport-top, 0px)) +
+				60px
+		);
+	}
+
+	.app:has(.follow-pill) .toasts {
+		bottom: calc(136px + env(safe-area-inset-bottom));
+	}
+
+	.avatar {
+		box-shadow: 0 0 0 2px var(--paper);
+	}
+
+	.avatar.editing::after {
+		border-color: var(--paper);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.avatar.editing::after {
+		animation: none;
+	}
+}

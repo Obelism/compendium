@@ -1,0 +1,29 @@
+// Copy to instances.jsonc, which git ignores, and name the block after the instance
+{
+	"example": {
+		"name": "compendium-example",
+		"workers_dev": false,
+		"preview_urls": false,
+		"routes": [{ "pattern": "kb.example.com", "custom_domain": true }],
+		"durable_objects": {
+			"bindings": [{ "name": "LIVE", "class_name": "Live" }],
+		},
+		"d1_databases": [
+			{
+				"binding": "DB",
+				"database_name": "compendium-example",
+				"database_id": "00000000-0000-0000-0000-000000000000",
+				"migrations_dir": "migrations",
+			},
+		],
+		"vars": {
+			"INSTANCE_NAME": "Example Compendium",
+			"AUTH_MODE": "access",
+			"OWNER_NAME": "owner",
+			"APP_ORIGINS": "https://kb.example.com",
+			"ACCESS_TEAM_DOMAIN": "https://example.cloudflareaccess.com",
+			"ACCESS_AUD": "replace-with-access-application-aud-tag",
+			"DEV_USER_EMAIL": "",
+		},
+	},
+}
