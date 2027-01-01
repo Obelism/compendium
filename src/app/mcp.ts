@@ -375,7 +375,7 @@ Follow the guide from get_guide with topic "project-setup". Before you import an
 function createServer(c: HonoContext<AppEnv>, ctx: Context): McpServer {
 	const instanceName = c.env.INSTANCE_NAME
 	const server = new McpServer(
-		{ name: 'knowledge-base', title: instanceName, version: '1.0.0' },
+		{ name: 'compendium', title: instanceName, version: '1.0.0' },
 		{ instructions: instructions(instanceName) },
 	)
 	const report = liveReporter(c, server)

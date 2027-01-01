@@ -5,7 +5,7 @@ Streamable HTTP at `/mcp`, on the same host as the web app.
 ## Connecting
 
 ```sh
-claude mcp add --transport http --scope user knowledge-base https://<host>/mcp
+claude mcp add --transport http --scope user compendium https://<host>/mcp
 ```
 
 - On Cloudflare, run `/mcp` in Claude Code to sign in through Access (Managed OAuth, see [DEPLOY.md](DEPLOY.md)).
