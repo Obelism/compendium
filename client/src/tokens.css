@@ -19,6 +19,9 @@
 	--accent: #d4821e;
 	--focus: #b06200;
 	--negative: #b82e2e;
+	/* under white text, in both themes */
+	--danger: #c23434;
+	--danger-hover: #a52c2c;
 	--warning: #965800;
 	--scrim: rgba(23, 22, 20, 0.32);
 	--shadow: rgba(23, 22, 20, 0.16);
@@ -75,6 +78,7 @@
 		--border: #706c66;
 		--focus: #d4821e;
 		--negative: #f06e6e;
+		--danger-hover: #cc3838;
 		--warning: #e6a03c;
 		--scrim: rgba(0, 0, 0, 0.55);
 		--shadow: rgba(0, 0, 0, 0.45);

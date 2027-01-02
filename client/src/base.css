@@ -88,6 +88,18 @@ button.primary {
 	color: var(--panel);
 }
 
+/* menu items only take the text colour */
+button.danger:where(:not(.menu-list *)) {
+	background: var(--danger);
+	border-color: var(--danger);
+	color: #ffffff;
+}
+
+button[aria-disabled='true'] {
+	opacity: 0.45;
+	cursor: default;
+}
+
 button.quiet {
 	border-color: transparent;
 }
@@ -99,6 +111,10 @@ button.quiet {
 
 	button.primary:hover:not(:disabled) {
 		background: color-mix(in srgb, var(--ink) 85%, var(--panel));
+	}
+
+	button.danger:where(:not(.menu-list *)):hover:not(:disabled) {
+		background: var(--danger-hover);
 	}
 }
 

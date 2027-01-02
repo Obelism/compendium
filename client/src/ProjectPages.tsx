@@ -215,19 +215,68 @@ export function ProjectPage({ tree }: { tree: Tree }) {
 	)
 }
 
+function ArchiveProject({
+	project,
+	parent,
+}: {
+	project: Tree['project']
+	parent: boolean
+}) {
+	const archived = project.status === 'archived'
+	const [state, setState] = useState({ busy: false, done: '', error: '' })
+	const action = `${archived ? 'Restore' : 'Archive'} project`
+	const toggle = async () => {
+		if (state.busy) return
+		setState({ busy: true, done: '', error: '' })
+		try {
+			await api(`/projects/${enc(project.slug)}`, 'PATCH', {
+				status: archived ? 'active' : 'archived',
+			})
+			await refresh()
+			const done = `Project ${archived ? 'restored' : 'archived'}`
+			setState({ busy: false, done, error: '' })
+		} catch (thrown) {
+			setState({ busy: false, done: '', error: message(thrown) })
+		}
+	}
+	return (
+		<section className="settings">
+			<h2>{action}</h2>
+			<p className="muted">
+				{archived
+					? 'This project is archived.'
+					: `Hides it${parent ? ' and its sub-projects' : ''} from the sidebar. Nothing is deleted: search still finds its pages, and you can restore it.`}
+			</p>
+			{state.error && <Notice tone="error">{state.error}</Notice>}
+			<div className="row">
+				<button
+					type="button"
+					className={archived ? undefined : 'danger'}
+					// `disabled` would drop focus
+					aria-disabled={state.busy}
+					onClick={toggle}
+				>
+					{action}
+				</button>
+				<span role="status" className="muted">
+					{state.done}
+				</span>
+			</div>
+		</section>
+	)
+}
+
 export function SettingsPage({ tree }: { tree: Tree }) {
 	const { project } = tree
 	// Untouched fields follow the project, and only edited ones are sent
 	const [edits, setEdits] = useState<{
 		name?: string
 		description?: string
-		status?: typeof project.status
 		parent?: string
 	}>({})
 	const {
 		name = project.name,
 		description = project.description,
-		status = project.status,
 		parent = project.parent ?? '',
 	} = edits
 	const edit = (part: typeof edits) => setEdits({ ...edits, ...part })
@@ -265,18 +314,6 @@ export function SettingsPage({ tree }: { tree: Tree }) {
 							onChange={(e) => edit({ description: e.target.value })}
 						/>
 					</Field>
-					<Field label="Status">
-						<select
-							value={status}
-							disabled={project.slug === SHARED_SLUG}
-							onChange={(e) =>
-								edit({ status: e.target.value as typeof status })
-							}
-						>
-							<option value="active">Active</option>
-							<option value="archived">Archived</option>
-						</select>
-					</Field>
 					<ParentSelect
 						value={parent}
 						onChange={(next) => edit({ parent: next })}
@@ -298,6 +335,9 @@ export function SettingsPage({ tree }: { tree: Tree }) {
 						</span>
 					</div>
 				</form>
+				{project.slug !== SHARED_SLUG && (
+					<ArchiveProject project={project} parent={hasSubProjects} />
+				)}
 			</Overview>
 		</Page>
 	)
