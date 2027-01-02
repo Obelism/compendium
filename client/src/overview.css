@@ -407,9 +407,74 @@ h1.with-tile > span:last-child {
 	margin-top: 0;
 }
 
+.logo-field {
+	display: grid;
+	gap: 8px;
+	margin-bottom: 20px;
+}
+
+.logo-field h3,
+.logo-field p {
+	margin: 0;
+}
+
+.logo-preview {
+	display: flex;
+	align-items: center;
+	min-height: 56px;
+	padding: 0 16px;
+	border: 1px solid var(--border-soft);
+	border-radius: var(--radius-field);
+	background: var(--paper-light);
+	/* mid grey, readable on both */
+	color: #7c766f;
+	font-size: 0.875rem;
+}
+
+.logo-preview.dark {
+	background: var(--paper-dark);
+}
+
+/* the input is read out and focused, its label is what shows */
+.logo-field label {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	padding: 0 14px;
+	border: 1px solid var(--border-soft);
+	border-radius: var(--radius-full);
+	font-size: 0.875rem;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.logo-field input:focus-visible + label {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+
+.logo-field input:disabled + label {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.logo-field .row {
+	position: relative;
+}
+
+@media (hover: hover) {
+	.logo-field input:enabled + label:hover {
+		background: var(--wash);
+	}
+}
+
 @media (pointer: coarse) {
 	.starter-actions .icon-button {
 		width: 44px;
+	}
+
+	.logo-field label {
+		min-height: 44px;
 	}
 }
 

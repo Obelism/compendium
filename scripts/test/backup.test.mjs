@@ -164,6 +164,13 @@ function filled() {
 		value: JSON.stringify({ folders: [], collections: ['Resources'] }),
 		updated_at: at,
 	})
+	// Two logos as large as they are allowed to be
+	const image = `data:image/png;base64,${'QUJD'.repeat(34_134)}`
+	insert(db, 'settings', {
+		key: 'logo',
+		value: JSON.stringify({ light: image, dark: image }),
+		updated_at: at,
+	})
 	return db
 }
 
@@ -243,7 +250,13 @@ test('restores every row into a fresh database', async () => {
 	await checkTarget(backup, query(target))
 	for (const statement of statements) target.exec(statement)
 	assert.deepEqual(await compare(source, query(target)), [])
-	for (const table of ['projects', 'folders', 'documents', 'revisions']) {
+	for (const table of [
+		'projects',
+		'folders',
+		'documents',
+		'revisions',
+		'settings',
+	]) {
 		const rows = (db) =>
 			db.prepare(`SELECT * FROM ${table} ORDER BY 1, 2`).all()
 		assert.deepEqual(rows(target), rows(source))

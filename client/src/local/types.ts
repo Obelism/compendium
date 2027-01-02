@@ -2,6 +2,7 @@
 // tests compare the two
 import type { Field, Value } from '../../../src/service/field-types'
 import type {
+	Logo,
 	SyncCollection,
 	SyncDocument,
 	SyncFolder,
@@ -13,6 +14,8 @@ export type Copy = {
 	folders: SyncFolder[]
 	collections: SyncCollection[]
 	documents: ReadonlyMap<string, SyncDocument>
+	// Missing in what an older version stored
+	logo?: Logo | null
 }
 
 export type Project = {

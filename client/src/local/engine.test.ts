@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type {
+	Logo,
 	SyncDocument,
 	SyncFolder,
 	SyncSnapshot,
@@ -66,12 +67,14 @@ function server() {
 	const state = {
 		owner: { user: 'a', instance: 'i', auth: 'access' } as Owner,
 		folders: [] as SyncFolder[],
+		logo: null as Logo | null,
 		rows: new Map<string, SyncDocument>(),
 		asked: [] as string[][],
 		// Held back until the test lets it go
 		gate: undefined as Promise<void> | undefined,
 	}
-	const digest = () => JSON.stringify([state.folders, [...state.rows.values()]])
+	const digest = () =>
+		JSON.stringify([state.folders, state.logo, [...state.rows.values()]])
 	const remote: Remote = {
 		me: async () => state.owner,
 		snapshot: async (known) => {
@@ -94,6 +97,7 @@ function server() {
 							],
 							folders: [...state.folders],
 							collections: [],
+							logo: state.logo && { ...state.logo },
 							documents: [...state.rows.values()].map((d) => [
 								d.id,
 								d.version,
@@ -219,6 +223,38 @@ describe('the local copy', () => {
 		await next.load()
 		expect(next.state.copy).toBeUndefined()
 		expect(held.documents.size).toBe(0)
+	})
+
+	it('holds the logo, and copies stored without one still load', async () => {
+		const { state, remote, held, storage, local } = await synced()
+		expect(local.state.copy?.logo).toBeNull()
+		const logo = { light: 'data:image/png;base64,AAAA', dark: null }
+
+		state.logo = logo
+		const before = local.state.copy
+		await local.sync()
+		expect(local.state.copy).not.toBe(before)
+		expect(local.state.copy?.logo).toEqual(logo)
+		expect(local.state.copy?.projects).toBe(before?.projects)
+		expect(held.saved?.logo).toEqual(logo)
+
+		const shown = local.state.copy
+		await local.sync()
+		expect(local.state.copy).toBe(shown)
+		expect(held.saved?.logo).toEqual(logo)
+
+		const next = new LocalCopy(remote, storage)
+		await next.load()
+		expect(next.state.copy?.logo).toEqual(logo)
+
+		const { logo: _, ...old } = held.saved as Saved
+		held.saved = old
+		const earlier = new LocalCopy(remote, storage)
+		await earlier.load()
+		expect(titles(earlier)).toHaveLength(3)
+		expect(earlier.state.copy?.logo).toBeNull()
+		await earlier.sync()
+		expect(earlier.state.copy?.logo).toEqual(logo)
 	})
 
 	it('clears another user’s copy as soon as it knows', async () => {

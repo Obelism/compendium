@@ -323,6 +323,33 @@ export const syncDocuments = z.object({
 	ids: z.array(z.string().min(1).max(40)).max(L.SYNC_IDS_MAX),
 })
 
+const IMAGE =
+	/^data:image\/(?:png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+/]+={0,2}$/
+const base64 = (uri: string) => uri.slice(uri.indexOf(',') + 1)
+
+const image = z
+	.string()
+	.refine(
+		(uri) => IMAGE.test(uri) && base64(uri).length % 4 === 0,
+		'Expected a PNG, JPEG, WebP or SVG image as a base64 data URI',
+	)
+	.refine(
+		(uri) => {
+			const data = base64(uri)
+			const padding = data.length - data.replace(/=+$/, '').length
+			return (data.length / 4) * 3 - padding <= L.MAX_LOGO_BYTES
+		},
+		'The image is larger than ' + L.MAX_LOGO_BYTES / 1024 + ' KB',
+	)
+	.nullable()
+
+export const updateLogo = z
+	.object({ light: image, dark: image })
+	.refine((logo) => logo.light !== null || logo.dark === null, {
+		path: ['dark'],
+		message: 'A dark mode logo needs a logo',
+	})
+
 export function parse<T extends z.ZodType>(
 	schema: T,
 	input: unknown,

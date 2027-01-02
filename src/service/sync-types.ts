@@ -35,6 +35,9 @@ export type SyncCollection = {
 	updated_at: string
 }
 
+// Data URIs
+export type Logo = { light: string; dark: string | null }
+
 export type SyncSnapshot =
 	| { unchanged: true; digest: string }
 	| {
@@ -46,6 +49,7 @@ export type SyncSnapshot =
 			// [id, version, stamp] of every document, archived included. Refetch
 			// when either differs: a restored backup can reuse version numbers
 			documents: [string, number, string][]
+			logo: Logo | null
 	  }
 
 export type SyncDocument = {
