@@ -1,13 +1,54 @@
 # Obelism Compendium
 
-Compendium is a small, self-hosted knowledge base for everything about your projects. AI agents use it over MCP; you use it in a web app. One deployment serves one owner.
+**A knowledge base for your team and its agents.**
 
-One Worker (Hono, D1, a Durable Object) serves the web app (React), the HTTP API (`/api`) and MCP (`/mcp`). Run it:
+[Website](https://www.obelism.studio/open-source/compendium) ·
+[Run it in Docker](docs/DOCKER.md) ·
+[Deploy to Cloudflare](docs/DEPLOY.md) ·
+[Connect an agent](docs/MCP.md)
 
-- in a local Docker container: [docs/DOCKER.md](docs/DOCKER.md)
-- on Cloudflare: [docs/DEPLOY.md](docs/DEPLOY.md), with [backup and restore](docs/DEPLOY.md#backup)
+[![A drawer of pages for a demo shop. Noor and Sam are typing in the front page while Claude Code and Codex search and read.](.github/images/hero.webp)](https://www.obelism.studio/open-source/compendium)
 
-Connecting agents and the tool list: [docs/MCP.md](docs/MCP.md). How agents should use it: [src/guides](src/guides), also at `/guides` in the app.
+Everyone works on the same pages, at the same time: people in a web app, AI agents over MCP. Agents look things up before they start, and write down what they find. You host it yourself.
+
+![The Compendium app with a decision open. Two people's carets are in the text, and two agents are shown at the top.](.github/images/app.webp)
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src=".github/images/follow.webp" alt="A page while following Noor, with a button to stop."><br><b>Follow a teammate.</b> Click their avatar and go where they go, until you scroll or type.</td>
+<td width="50%" valign="top"><img src=".github/images/edits.webp" alt="An agent's change arrives in a page that two people are editing."><br><b>Edits come together.</b> Changes in different places merge by themselves. Where they overlap, you pick.</td>
+</tr>
+</table>
+<table>
+<tr>
+<td width="50%" valign="top"><img src=".github/images/tools.webp" alt="Three tool calls: search finds two pages before the work, get_document reads one during it, and create_document adds a decision after it."><br><b>Your agents get tools.</b> Built-in guides tell them where things go.</td>
+<td width="50%" valign="top"><img src=".github/images/offline.webp" alt="A page being written without a connection, saved on the device."><br><b>Works offline.</b> Read, search and write without a connection. Edits are sent once you are back.</td>
+</tr>
+</table>
+
+## Start
+
+```sh
+git clone https://github.com/Obelism/compendium
+cd compendium
+cp .env.example .env        # then edit it
+mkdir -p data
+docker compose up -d --build
+```
+
+Open <http://localhost:8420> and connect your agent:
+
+```sh
+claude mcp add --transport http --scope user compendium http://localhost:8420/mcp
+```
+
+[docs/DOCKER.md](docs/DOCKER.md) has the settings and how to reach it from other devices. To use it with a team, [deploy it to Cloudflare](docs/DEPLOY.md) behind Access, with [backup and restore](docs/DEPLOY.md#backup). Everyone you let in can read and change everything.
+
+## How it works
+
+One Worker (Hono, D1, a Durable Object) serves the web app (React), the HTTP API (`/api`) and MCP (`/mcp`). One deployment serves one owner.
+
+The tool list is in [docs/MCP.md](docs/MCP.md). How agents should use it: [src/guides](src/guides), also at `/guides` in the app.
 
 ## Local development
 
@@ -78,7 +119,7 @@ The web app can be installed (Add to Home Screen) and opens without a connection
 
 ## Not included
 
-File attachments, live co-editing, boards, calendars, formulas, permissions, semantic search.
+File attachments, letter-by-letter co-editing (carets are live, text follows about a second later), boards, calendars, formulas, permissions, semantic search.
 
 ## License
 
