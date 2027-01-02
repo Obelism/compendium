@@ -3,9 +3,10 @@
 **A knowledge base for your team and its agents.**
 
 [Website](https://www.obelism.studio/open-source/compendium) ·
-[Run it in Docker](docs/DOCKER.md) ·
-[Deploy to Cloudflare](docs/DEPLOY.md) ·
-[Connect an agent](docs/MCP.md)
+[Docs](https://www.obelism.studio/docs/compendium) ·
+[Getting started](https://www.obelism.studio/docs/compendium/getting-started) ·
+[Deploy to Cloudflare](https://www.obelism.studio/docs/compendium/cloudflare) ·
+[Connect an agent](https://www.obelism.studio/docs/compendium/agents)
 
 [![A drawer of pages for a demo shop. Noor and Sam are typing in the front page while Claude Code and Codex search and read.](.github/images/hero.webp)](https://www.obelism.studio/open-source/compendium)
 
@@ -42,13 +43,13 @@ Open <http://localhost:8420> and connect your agent:
 claude mcp add --transport http --scope user compendium http://localhost:8420/mcp
 ```
 
-[docs/DOCKER.md](docs/DOCKER.md) has the settings and how to reach it from other devices. To use it with a team, [deploy it to Cloudflare](docs/DEPLOY.md) behind Access, with [backup and restore](docs/DEPLOY.md#backup). Everyone you let in can read and change everything.
+[Docker](https://www.obelism.studio/docs/compendium/docker) has the settings and how to reach it from other devices. To use it with a team, [deploy it to Cloudflare](https://www.obelism.studio/docs/compendium/cloudflare) behind Access, with [backup and restore](https://www.obelism.studio/docs/compendium/backups). Everyone you let in can read and change everything.
 
 ## How it works
 
 One Worker (Hono, D1, a Durable Object) serves the web app (React), the HTTP API (`/api`) and MCP (`/mcp`). One deployment serves one owner.
 
-The tool list is in [docs/MCP.md](docs/MCP.md). How agents should use it: [src/guides](src/guides), also at `/guides` in the app.
+The tools are in [Tools](https://www.obelism.studio/docs/compendium/tools). How agents should use it: [src/guides](src/guides), also at `/guides` in the app.
 
 ## Local development
 
