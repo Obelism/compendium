@@ -123,4 +123,4 @@ File attachments, letter-by-letter co-editing (carets are live, text follows abo
 
 ## License
 
-[Apache-2.0](LICENSE). The fonts in `client/src/fonts` have their own licenses, next to them.
+[MIT](LICENSE). The fonts in `client/src/fonts` have their own licenses, next to them.
