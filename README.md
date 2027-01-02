@@ -90,6 +90,7 @@ npm run check
 - Documents are archived, never deleted. Folders and collections can be deleted only when empty.
 - Removing a field or option that is in use, or changing a used field's type, is refused unless forced. Forced values stay stored but hidden.
 - By default, new projects get Strategy, Research, Design, Architecture and Operations folders and Decisions and Resources collections ([template](src/service/template.ts)). Change this in the web app under Settings; existing projects stay as they are.
+- Settings can also replace the name "Compendium" in the web app with your logo, with a second image for dark mode.
 
 ## Authentication
 

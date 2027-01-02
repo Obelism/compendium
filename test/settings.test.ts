@@ -1,6 +1,7 @@
 import { env, exports } from 'cloudflare:workers'
 import { afterEach, describe, expect, it } from 'vitest'
 import * as service from '../src/service'
+import { MAX_LOGO_BYTES } from '../src/service/limits'
 import {
 	DEFAULT_TEMPLATE,
 	TEMPLATE_COLLECTIONS,
@@ -137,5 +138,88 @@ describe('template settings', () => {
 		expect(await request('PUT', saved)).toEqual({ status: 200, data: saved })
 		expect(await request()).toEqual({ status: 200, data: saved })
 		expect((await request('PUT', { folders })).status).toBe(400)
+	})
+})
+
+describe('logo setting', () => {
+	const uri = (type: string, bytes: number) =>
+		`data:image/${type};base64,${btoa('a'.repeat(bytes))}`
+	const light = uri('png', 10)
+	const dark = uri('svg+xml', 11)
+	const synced = async () => {
+		const snapshot = await service.syncSnapshot(ctx, {})
+		if (snapshot.unchanged) throw new Error('No content')
+		return snapshot
+	}
+
+	it('is saved, replaced and removed, and part of the snapshot', async () => {
+		const none = await synced()
+		expect(none.logo).toBeNull()
+
+		expect(await service.updateLogo(ctx, { light, dark })).toEqual({
+			logo: { light, dark },
+		})
+		const both = await synced()
+		expect(both.logo).toEqual({ light, dark })
+		expect(both.digest).not.toBe(none.digest)
+
+		const next = { light: uri('webp', MAX_LOGO_BYTES), dark: null }
+		await service.updateLogo(ctx, next)
+		const replaced = await synced()
+		expect(replaced.logo).toEqual(next)
+		expect(replaced.digest).not.toBe(both.digest)
+
+		expect(await service.updateLogo(ctx, { light: null, dark: null })).toEqual({
+			logo: null,
+		})
+		expect(await synced()).toEqual(none)
+	})
+
+	it('refuses what is not a small enough image', async () => {
+		const refused = async (input: object) =>
+			expectError(
+				service.updateLogo(ctx, { light, dark: null, ...input }),
+				'invalid_input',
+			)
+		await refused({ light: null, dark })
+		for (const value of [
+			uri('gif', 10),
+			'data:text/html;base64,PGI+',
+			'https://example.com/logo.png',
+			`${light}"><script>`,
+			`${light}\n`,
+			'data:image/png;base64,not base64',
+			'data:image/png;base64,abc',
+			'data:image/png;base64,',
+			uri('png', MAX_LOGO_BYTES + 1),
+		]) {
+			await refused({ light: value })
+			await refused({ dark: value })
+		}
+		expect((await synced()).logo).toBeNull()
+	})
+
+	it('is saved over HTTP', async () => {
+		const put = async (body: unknown) => {
+			const res = await exports.default.fetch(
+				'http://localhost/api/settings/logo',
+				{
+					method: 'PUT',
+					headers: {
+						Host: 'localhost',
+						Origin: 'http://localhost',
+						'Content-Type': 'application/json',
+					},
+					body: JSON.stringify(body),
+				},
+			)
+			return { status: res.status, data: await res.json() }
+		}
+		expect(await put({ light, dark })).toEqual({
+			status: 200,
+			data: { logo: { light, dark } },
+		})
+		expect((await put({ light })).status).toBe(400)
+		expect((await synced()).logo).toEqual({ light, dark })
 	})
 })

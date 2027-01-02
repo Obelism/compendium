@@ -5,6 +5,7 @@ import {
 	MAX_NAME,
 	MAX_TEMPLATE_FOLDERS,
 } from '../../src/service/limits'
+import type { Logo } from '../../src/service/sync-types'
 import {
 	DEFAULT_TEMPLATE,
 	TEMPLATE_COLLECTIONS,
@@ -12,6 +13,9 @@ import {
 } from '../../src/service/template'
 import { api, message, useData } from './api'
 import { Icon, placeNamed, Tile } from './icons'
+import { local, refresh, useCopy } from './local'
+import { equal } from './local/equal'
+import { ACCEPT, readLogo } from './logo'
 import { Overview } from './Overview'
 import { Page, Pending } from './TopBar'
 import { Notice } from './ui'
@@ -234,6 +238,180 @@ function TemplateForm({ saved }: { saved: Template }) {
 	)
 }
 
+// As chosen here: either may be empty until saved
+type LogoDraft = { light: string | null; dark: string | null }
+
+const draftOf = (logo: Logo | null | undefined): LogoDraft =>
+	logo ?? { light: null, dark: null }
+
+function LogoField({
+	name,
+	label,
+	hint,
+	shown,
+	chosen,
+	disabled,
+	onChoose,
+	onRemove,
+}: {
+	name: 'light' | 'dark'
+	label: string
+	hint?: string
+	// On this field's background
+	shown: string | null
+	chosen: boolean
+	disabled?: boolean
+	onChoose: (file: File) => void
+	onRemove: () => void
+}) {
+	const input = useRef<HTMLInputElement>(null)
+	const id = `logo-${name}`
+	return (
+		<div className="logo-field" role="group" aria-labelledby={`${id}-label`}>
+			<h3 id={`${id}-label`}>{label}</h3>
+			<div className={`logo-preview ${name}`}>
+				{shown ? <img src={shown} alt={`Preview: ${label}`} /> : 'No image'}
+			</div>
+			{hint && (
+				<p id={`${id}-hint`} className="muted">
+					{hint}
+				</p>
+			)}
+			<div className="row">
+				<input
+					ref={input}
+					id={id}
+					type="file"
+					className="sr-only"
+					accept={ACCEPT}
+					aria-labelledby={`${id}-label ${id}-choose`}
+					aria-describedby={hint && `${id}-hint`}
+					disabled={disabled}
+					onChange={(event) => {
+						const file = event.target.files?.[0]
+						// So that the same file can be chosen again
+						event.target.value = ''
+						if (file) onChoose(file)
+					}}
+				/>
+				<label id={`${id}-choose`} htmlFor={id}>
+					{chosen ? 'Replace image' : 'Choose image'}
+				</label>
+				{chosen && (
+					<button
+						type="button"
+						className="quiet"
+						aria-label={`Remove ${label.toLowerCase()}`}
+						onClick={() => {
+							flushSync(onRemove)
+							input.current?.focus()
+						}}
+					>
+						Remove
+					</button>
+				)}
+			</div>
+		</div>
+	)
+}
+
+function LogoForm() {
+	const saved = draftOf(useCopy((copy) => copy.logo, 'logo'))
+	// Only once something is chosen here, so that a sync never overwrites it
+	const [draft, setDraft] = useState<LogoDraft>()
+	const [state, setState] = useState({ saved: false, error: '' })
+	const [busy, setBusy] = useState(false)
+	const [reading, setReading] = useState(0)
+	const { light, dark } = draft ?? saved
+
+	const change = (patch: Partial<LogoDraft>) => {
+		setDraft((held) => {
+			const next = { ...(held ?? saved), ...patch }
+			return next.light ? next : { light: null, dark: null }
+		})
+		setState({ saved: false, error: '' })
+	}
+	const choose = async (name: keyof LogoDraft, file: File) => {
+		setState({ saved: false, error: '' })
+		setReading((n) => n + 1)
+		try {
+			change({ [name]: await readLogo(file) })
+		} catch (thrown) {
+			setState({ saved: false, error: message(thrown) })
+		}
+		setReading((n) => n - 1)
+	}
+
+	return (
+		<form
+			className="settings instance-settings"
+			aria-label="Logo"
+			onSubmit={async (event) => {
+				event.preventDefault()
+				const focused = document.activeElement
+				setBusy(true)
+				setState({ saved: false, error: '' })
+				try {
+					const { logo } = await api<{ logo: Logo | null }>(
+						'/settings/logo',
+						'PUT',
+						{ light, dark },
+					)
+					const next = draftOf(logo)
+					setDraft(next)
+					setState({ saved: true, error: '' })
+					// Kept while the copy is behind, as when offline by now
+					void refresh().then(() => {
+						if (equal(draftOf(local.state.copy?.logo), next)) {
+							setDraft((held) => (held === next ? undefined : held))
+						}
+					})
+				} catch (thrown) {
+					setState({ saved: false, error: message(thrown) })
+				}
+				// Disabling the form took the focus
+				flushSync(() => setBusy(false))
+				if (
+					focused instanceof HTMLElement &&
+					document.activeElement === document.body
+				) {
+					focused.focus()
+				}
+			}}
+		>
+			<fieldset disabled={busy}>
+				<LogoField
+					name="light"
+					label="Logo"
+					shown={light}
+					chosen={!!light}
+					onChoose={(file) => choose('light', file)}
+					onRemove={() => change({ light: null })}
+				/>
+				<LogoField
+					name="dark"
+					label="Logo for dark mode"
+					hint="Optional. Without it, the same logo is used."
+					shown={dark ?? light}
+					chosen={!!dark}
+					disabled={!light}
+					onChoose={(file) => choose('dark', file)}
+					onRemove={() => change({ dark: null })}
+				/>
+				{state.error && <Notice tone="error">{state.error}</Notice>}
+				<div className="row">
+					<button type="submit" className="primary" disabled={reading > 0}>
+						Save logo
+					</button>
+					<span role="status" className="muted">
+						{state.saved && 'Saved'}
+					</span>
+				</div>
+			</fieldset>
+		</form>
+	)
+}
+
 export function InstanceSettingsPage() {
 	const { data, error } = useData<Template>('/settings/template')
 	// A later failed fetch must not take the form away
@@ -244,6 +422,9 @@ export function InstanceSettingsPage() {
 		<Page wide crumbs={[{ label: 'Settings' }]}>
 			<Overview>
 				<h1>Settings</h1>
+				<h2>Logo</h2>
+				<p>Shows instead of "Compendium" for everyone who uses it.</p>
+				<LogoForm />
 				<h2>New projects</h2>
 				<p>What new projects start with. Existing projects don't change.</p>
 				<TemplateForm saved={first} />

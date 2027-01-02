@@ -17,6 +17,7 @@ export const MAX_TAG = 50
 export const MAX_EDITS = 100
 export const MAX_DEPTH = 8
 export const MAX_TEMPLATE_FOLDERS = 30
+export const MAX_LOGO_BYTES = 100 * 1024
 
 export const LIST_DEFAULT = 50
 export const LIST_MAX = 200

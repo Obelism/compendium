@@ -114,6 +114,24 @@
 	height: 14px;
 }
 
+.wordmark.logo {
+	align-items: center;
+	min-width: 0;
+}
+
+.wordmark picture {
+	display: flex;
+	min-width: 0;
+}
+
+.wordmark img,
+.logo-preview img {
+	height: 28px;
+	max-width: min(180px, 100%);
+	object-fit: contain;
+	object-position: left;
+}
+
 .icon-button,
 button.icon-button {
 	width: 36px;

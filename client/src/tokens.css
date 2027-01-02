@@ -1,7 +1,10 @@
 :root {
 	color-scheme: light dark;
 
-	--paper: #f2f0ec;
+	/* both also where a theme is previewed */
+	--paper-light: #f2f0ec;
+	--paper-dark: #0d0c0b;
+	--paper: var(--paper-light);
 	--panel: #ffffff;
 	--subtle: #faf9f7;
 	--wash: rgba(23, 22, 20, 0.06);
@@ -58,7 +61,7 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--paper: #0d0c0b;
+		--paper: var(--paper-dark);
 		--panel: #1d1b19;
 		--subtle: #211f1d;
 		--wash: rgba(242, 240, 236, 0.06);

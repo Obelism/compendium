@@ -3,6 +3,7 @@ import * as L from './limits'
 import * as s from './schemas'
 import { TOKEN_LENGTH } from './shared'
 import type {
+	Logo,
 	SyncCollection,
 	SyncDocument,
 	SyncDocuments,
@@ -43,14 +44,16 @@ export async function syncSnapshot(
 		ctx.db.prepare(
 			`SELECT id, version, ${STAMP} AS stamp FROM documents ORDER BY seq`,
 		),
+		ctx.db.prepare("SELECT value FROM settings WHERE key = 'logo'"),
 	])
-	const [projects, folders, collections, documents] = results.map(
+	const [projects, folders, collections, documents, settings] = results.map(
 		(result) => result.results,
 	) as [
 		SyncProject[],
 		SyncFolder[],
 		(Omit<SyncCollection, 'fields'> & { fields: string })[],
 		{ id: string; version: number; stamp: string }[],
+		{ value: string }[],
 	]
 	const content = {
 		projects,
@@ -64,6 +67,7 @@ export async function syncSnapshot(
 			row.version,
 			row.stamp,
 		]),
+		logo: settings[0] ? (JSON.parse(settings[0].value) as Logo) : null,
 	}
 	const digest = await sha256(JSON.stringify(content))
 	return digest === known ? { unchanged: true, digest } : { digest, ...content }

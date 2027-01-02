@@ -59,6 +59,10 @@ api.put('/settings/template', async (c) =>
 	c.json(await service.updateTemplate(ctx(c), await body(c))),
 )
 
+api.put('/settings/logo', async (c) =>
+	c.json(await service.updateLogo(ctx(c), await body(c))),
+)
+
 api.get('/sync', async (c) =>
 	c.json(await service.syncSnapshot(ctx(c), c.req.query())),
 )

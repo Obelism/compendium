@@ -24,7 +24,7 @@ export type Saved = {
 	owner: Owner
 	digest: string
 	stamps: Stamps
-} & Pick<Copy, 'projects' | 'folders' | 'collections'>
+} & Pick<Copy, 'projects' | 'folders' | 'collections' | 'logo'>
 
 export type Storage = {
 	load(): Promise<{ saved?: Saved; documents: SyncDocument[] }>
@@ -142,13 +142,14 @@ export class LocalCopy {
 		if (!saved) return
 		if (saved.schema !== SCHEMA) return this.storage.clear()
 		this.saved = saved
-		const { owner, projects, folders, collections } = saved
+		const { owner, projects, folders, collections, logo = null } = saved
 		this.set({
 			owner,
 			copy: {
 				projects,
 				folders,
 				collections,
+				logo,
 				documents: new Map(documents.map((d) => [d.id, d])),
 			},
 		})
@@ -182,7 +183,10 @@ export class LocalCopy {
 	private async pull() {
 		const epoch = this.epoch
 		this.touched.clear()
-		const early = this.remote.snapshot(this.saved?.digest)
+		// A previous version stores the digest without the logo it covers
+		const early = this.remote.snapshot(
+			this.saved?.logo === undefined ? undefined : this.saved.digest,
+		)
 		// Looked at below, unless the owner turns out to be someone else
 		early.catch(() => {})
 		const owner = await this.remote.me()
@@ -233,6 +237,7 @@ export class LocalCopy {
 			projects,
 			folders,
 			collections,
+			logo = null,
 		}: Saved | Exclude<SyncSnapshot, { unchanged: true }>,
 		fetched: Map<string, SyncDocument>,
 	) {
@@ -269,12 +274,14 @@ export class LocalCopy {
 			projects: keep(before?.projects, projects),
 			folders: keep(before?.folders, folders),
 			collections: keep(before?.collections, collections),
+			logo: keep(before?.logo, logo),
 		}
 		const changed =
 			!before ||
 			lists.projects !== before.projects ||
 			lists.folders !== before.folders ||
 			lists.collections !== before.collections ||
+			lists.logo !== before.logo ||
 			put.length > 0 ||
 			remove.length > 0
 		const stored = !changed && digest === this.saved?.digest
@@ -286,6 +293,7 @@ export class LocalCopy {
 			projects,
 			folders,
 			collections,
+			logo,
 		}
 		this.failures = 0
 		this.set({
