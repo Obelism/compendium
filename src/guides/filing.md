@@ -4,6 +4,8 @@ Read the folder descriptions in `get_project_overview` first. They are specific 
 
 ## The starter folders
 
+These are the defaults. An instance can have others, set in the web app's Settings: the overview is what counts.
+
 | Folder       | Answers                  | Examples                                                  |
 | ------------ | ------------------------ | --------------------------------------------------------- |
 | Strategy     | Why, and what we build   | Goals, positioning, scope, roadmap, pricing               |

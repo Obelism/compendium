@@ -341,6 +341,78 @@ h1.with-tile > span:last-child {
 	margin-top: 8px;
 }
 
+.settings h3 {
+	font-size: 0.9375rem;
+}
+
+.starter-folders {
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.starter-folders li {
+	display: grid;
+	gap: 8px;
+	padding: 12px 0;
+	border-top: 1px solid var(--hairline);
+}
+
+.starter-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.starter-head input {
+	flex: 1;
+	min-width: 0;
+}
+
+.starter-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 4px;
+}
+
+.starter-collections {
+	display: grid;
+	gap: 12px;
+	margin: 24px 0;
+}
+
+.starter-collections legend {
+	margin-bottom: 12px;
+	padding: 0;
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+.starter-collections .check {
+	display: flex;
+	align-items: start;
+	min-height: 44px;
+}
+
+.starter-collections .check input {
+	flex: none;
+	margin-top: 3px;
+}
+
+.starter-collections .check span {
+	display: block;
+}
+
+.settings .row button {
+	margin-top: 0;
+}
+
+@media (pointer: coarse) {
+	.starter-actions .icon-button {
+		width: 44px;
+	}
+}
+
 .archived-pages li {
 	display: flex;
 	align-items: center;

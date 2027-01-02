@@ -2,7 +2,7 @@
 
 ## 1. Create the project
 
-Check `list_projects` first. Then `create_project` with a name and a description of one or two sentences: what it is and who it is for. This adds the starter folders and the Decisions and Resources collections.
+Check `list_projects` first. Then `create_project` with a name and a description of one or two sentences: what it is and who it is for. This adds the starter folders and collections of this knowledge base's settings, by default five folders and the Decisions and Resources collections. Check `get_project_overview` for what was created.
 
 ### Sub-project or folder
 

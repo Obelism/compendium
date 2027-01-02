@@ -159,6 +159,11 @@ function filled() {
 	)
 	document(12, 'gone', { body: awkward, archived_at: at })
 	document(13, 'empty', { title: "'" })
+	insert(db, 'settings', {
+		key: 'template',
+		value: JSON.stringify({ folders: [], collections: ['Resources'] }),
+		updated_at: at,
+	})
 	return db
 }
 

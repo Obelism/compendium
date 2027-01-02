@@ -30,11 +30,13 @@ export const TEMPLATE_FOLDERS = [
 
 const AREAS = ['Strategy', 'Design', 'Architecture', 'Operations']
 
-export const TEMPLATE_COLLECTIONS: {
+type TemplateCollection = {
 	name: string
 	description: string
 	fields: Omit<Field, 'id'>[]
-}[] = [
+}
+
+export const TEMPLATE_COLLECTIONS: TemplateCollection[] = [
 	{
 		name: 'Decisions',
 		description: 'One row per decision: context and reasoning in the body.',
@@ -70,3 +72,36 @@ export const TEMPLATE_COLLECTIONS: {
 		],
 	},
 ]
+
+export type Template = {
+	folders: { name: string; description: string }[]
+	collections: string[]
+}
+
+export const DEFAULT_TEMPLATE: Template = {
+	folders: TEMPLATE_FOLDERS,
+	collections: TEMPLATE_COLLECTIONS.map((c) => c.name),
+}
+
+// With other folder names than the defaults, Area offers those
+export function templateCollections({
+	folders,
+	collections,
+}: Template): TemplateCollection[] {
+	const names = folders.map((f) => f.name)
+	const customised =
+		JSON.stringify(names) !==
+		JSON.stringify(TEMPLATE_FOLDERS.map((f) => f.name))
+	return TEMPLATE_COLLECTIONS.filter((c) => collections.includes(c.name)).map(
+		(collection) =>
+			customised
+				? {
+						...collection,
+						fields: collection.fields.flatMap((field) => {
+							if (field.name !== 'Area') return [field]
+							return names.length ? [{ ...field, options: names }] : []
+						}),
+					}
+				: collection,
+	)
+}

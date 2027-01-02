@@ -92,7 +92,7 @@ const TOOLS = [
 		'write',
 		s.createProject,
 		service.createProject,
-		'Create a project, with starter folders and Decisions and Resources collections unless template is false. Pass parent to create a sub-project (one level).',
+		"Create a project, with the starter folders and collections set in this knowledge base's settings (by default Strategy, Research, Design, Architecture, Operations, and Decisions and Resources) unless template is false. Pass parent to create a sub-project (one level).",
 	),
 	tool(
 		'update_project',

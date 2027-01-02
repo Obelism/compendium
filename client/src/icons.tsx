@@ -10,6 +10,7 @@ export const ICONS = {
 	back: 'm11.5 6.5-3.5 3.5 3.5 3.5',
 	right: 'm8.5 6.5 3.5 3.5-3.5 3.5',
 	down: 'm6.5 8.5 3.5 3.5 3.5-3.5',
+	up: 'm6.5 11.5 3.5-3.5 3.5 3.5',
 	document: 'M5.5 3.5h6l3 3v10h-9zM8 10h4M8 13h4',
 	collection: 'M3.5 4.5h13v11h-13zM3.5 8.5h13M8.5 8.5v7',
 	folder: 'M3.5 5h4.5l1.5 2h7v8.5h-13z',

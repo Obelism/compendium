@@ -157,6 +157,7 @@ export function HomePage({ onNewProject }: { onNewProject: () => void }) {
 			menu={[
 				{ label: 'New project', onSelect: onNewProject },
 				{ label: 'Guides', onSelect: () => navigate('/guides') },
+				{ label: 'Settings', onSelect: () => navigate('/settings') },
 				...(user?.auth === 'access'
 					? [{ label: 'Sign out', onSelect: () => void confirmSignOut() }]
 					: []),
