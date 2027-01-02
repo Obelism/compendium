@@ -9,7 +9,7 @@ This knowledge base holds everything worth keeping about each project: strategy,
 3. Call `search` with one to three keywords. Every word has to occur in a document, so drop or change words when you find nothing. When you pass `project`, the search also covers its parent (or its sub-projects) and the `shared` project. Sibling sub-projects are left out.
 4. Read the documents that matter with `get_document`. Search results are only snippets: of the text, or of the property or tag that matched.
 
-Check past decisions before proposing a new direction. A query covers one project, so in a sub-project also query the parent's Decisions:
+Check past decisions before proposing a new direction. A query covers one project, so in a sub-project also query the parent's Decisions. Folders, collections and field options can differ per project, so take the names from the overview:
 
 ```json
 {

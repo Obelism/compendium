@@ -4,7 +4,7 @@ Read the folder descriptions in `get_project_overview` first. They are specific 
 
 ## The starter folders
 
-These are the defaults. An instance can have others, set in the web app's Settings: the overview is what counts.
+These are the defaults. A project can have others, as the web app's Settings decide what new projects start with: the overview is what counts.
 
 | Folder       | Answers                  | Examples                                                  |
 | ------------ | ------------------------ | --------------------------------------------------------- |

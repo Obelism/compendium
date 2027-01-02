@@ -403,7 +403,7 @@ h1.with-tile > span:last-child {
 	display: block;
 }
 
-.settings .row button {
+.instance-settings .row button[type='submit'] {
 	margin-top: 0;
 }
 

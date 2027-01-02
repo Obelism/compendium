@@ -59,9 +59,10 @@ function TemplateForm({ saved }: { saved: Template }) {
 
 	return (
 		<form
-			className="settings"
+			className="settings instance-settings"
 			onSubmit={async (event) => {
 				event.preventDefault()
+				const focused = document.activeElement
 				setBusy(true)
 				edited()
 				try {
@@ -72,13 +73,26 @@ function TemplateForm({ saved }: { saved: Template }) {
 						})),
 						collections,
 					})
-					setFolders(draftsOf(next.folders))
+					// Same rows, so the focused one stays
+					setFolders(
+						next.folders.map((f, i) => ({
+							...f,
+							key: folders[i]?.key ?? ++lastKey,
+						})),
+					)
 					setCollections(next.collections)
 					setState({ saved: true, error: '' })
 				} catch (thrown) {
 					setState({ saved: false, error: message(thrown) })
 				}
-				setBusy(false)
+				// Disabling the form took the focus
+				flushSync(() => setBusy(false))
+				if (
+					focused instanceof HTMLElement &&
+					document.activeElement === document.body
+				) {
+					focused.focus()
+				}
 			}}
 		>
 			<fieldset disabled={busy}>

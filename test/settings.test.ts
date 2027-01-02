@@ -69,9 +69,9 @@ describe('template settings', () => {
 		expect((await made(before)).folders).toEqual(TEMPLATE_FOLDERS)
 	})
 
-	it('keeps the default Area when only descriptions change', async () => {
+	it('keeps the default Area when only descriptions and order change', async () => {
 		await service.updateTemplate(ctx, {
-			folders: TEMPLATE_FOLDERS.map((f) => ({ name: f.name })),
+			folders: TEMPLATE_FOLDERS.map((f) => ({ name: f.name })).reverse(),
 			collections: names,
 		})
 		const project = await made(await newProject(true))

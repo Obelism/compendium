@@ -28,8 +28,8 @@ Agree with the user which sources to use before you import: READMEs, `docs/`, de
 
 1. Search for the subject, so running the import again doesn't create duplicates.
 2. Decide per document where it belongs with the `filing` guide. Split documents that mix strategy, design and architecture.
-3. Put each decision record in Decisions, with its original date and status. Use Superseded for one that was deprecated.
-4. Add repositories, design files and dashboards to Resources.
+3. Put each decision record in Decisions, with its original date and status. Use Superseded for one that was deprecated. Without that collection, use the folder that fits.
+4. Add repositories, design files and dashboards to Resources, if the project has it.
 5. Leave out secrets, generated files, outdated plans and anything that only makes sense next to the code.
 
 Documentation that has to change together with the code should stay in the repository. Add a link to it in Resources instead of a copy.

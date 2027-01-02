@@ -83,15 +83,14 @@ export const DEFAULT_TEMPLATE: Template = {
 	collections: TEMPLATE_COLLECTIONS.map((c) => c.name),
 }
 
-// With other folder names than the defaults, Area offers those
 export function templateCollections({
 	folders,
 	collections,
 }: Template): TemplateCollection[] {
 	const names = folders.map((f) => f.name)
 	const customised =
-		JSON.stringify(names) !==
-		JSON.stringify(TEMPLATE_FOLDERS.map((f) => f.name))
+		names.length !== TEMPLATE_FOLDERS.length ||
+		TEMPLATE_FOLDERS.some((f) => !names.includes(f.name))
 	return TEMPLATE_COLLECTIONS.filter((c) => collections.includes(c.name)).map(
 		(collection) =>
 			customised
