@@ -1,7 +1,7 @@
 // A chosen file as the data URI that is saved
 import { MAX_LOGO_BYTES } from '../../src/service/limits'
 
-// Twice the largest size shown, and then some
+// Well above the size shown, for sharp screens
 const WIDTH = 720
 const HEIGHT = 168
 const SVG = 'image/svg+xml'
@@ -56,7 +56,10 @@ export async function readLogo(file: File): Promise<string> {
 	context.imageSmoothingQuality = 'high'
 	context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
 	bitmap.close()
-	for (const type of ['image/png', 'image/webp']) {
+	// Not every browser writes WebP; a JPEG has no transparency to lose
+	const types = ['image/png', 'image/webp']
+	if (file.type === 'image/jpeg') types.push('image/jpeg')
+	for (const type of types) {
 		const blob = await new Promise<Blob | null>((resolve) =>
 			canvas.toBlob(resolve, type),
 		)

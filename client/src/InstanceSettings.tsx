@@ -257,7 +257,6 @@ function LogoField({
 	name: 'light' | 'dark'
 	label: string
 	hint?: string
-	// On this field's background
 	shown: string | null
 	chosen: boolean
 	disabled?: boolean
@@ -322,11 +321,15 @@ function LogoForm() {
 	const [state, setState] = useState({ saved: false, error: '' })
 	const [busy, setBusy] = useState(false)
 	const [reading, setReading] = useState(0)
+	// A file read after a later choice or removal is dropped
+	const turns = useRef({ light: 0, dark: 0 })
+	// Kept after saving while the copy is behind, as when offline by then
+	if (draft && state.saved && equal(saved, draft)) setDraft(undefined)
 	const { light, dark } = draft ?? saved
 
 	const change = (patch: Partial<LogoDraft>) => {
 		setDraft((held) => {
-			const next = { ...(held ?? saved), ...patch }
+			const next = { ...(held ?? draftOf(local.state.copy?.logo)), ...patch }
 			return next.light ? next : { light: null, dark: null }
 		})
 		setState({ saved: false, error: '' })
@@ -334,12 +337,19 @@ function LogoForm() {
 	const choose = async (name: keyof LogoDraft, file: File) => {
 		setState({ saved: false, error: '' })
 		setReading((n) => n + 1)
+		const turn = ++turns.current[name]
+		const latest = () => turns.current[name] === turn
 		try {
-			change({ [name]: await readLogo(file) })
+			const image = await readLogo(file)
+			if (latest()) change({ [name]: image })
 		} catch (thrown) {
-			setState({ saved: false, error: message(thrown) })
+			if (latest()) setState({ saved: false, error: message(thrown) })
 		}
 		setReading((n) => n - 1)
+	}
+	const remove = (name: keyof LogoDraft) => {
+		turns.current[name]++
+		change({ [name]: null })
 	}
 
 	return (
@@ -348,6 +358,8 @@ function LogoForm() {
 			aria-label="Logo"
 			onSubmit={async (event) => {
 				event.preventDefault()
+				// The copy may be behind, and would undo someone else's change
+				if (!draft) return setState({ saved: true, error: '' })
 				const focused = document.activeElement
 				setBusy(true)
 				setState({ saved: false, error: '' })
@@ -357,15 +369,9 @@ function LogoForm() {
 						'PUT',
 						{ light, dark },
 					)
-					const next = draftOf(logo)
-					setDraft(next)
+					setDraft(draftOf(logo))
 					setState({ saved: true, error: '' })
-					// Kept while the copy is behind, as when offline by now
-					void refresh().then(() => {
-						if (equal(draftOf(local.state.copy?.logo), next)) {
-							setDraft((held) => (held === next ? undefined : held))
-						}
-					})
+					void refresh()
 				} catch (thrown) {
 					setState({ saved: false, error: message(thrown) })
 				}
@@ -386,7 +392,7 @@ function LogoForm() {
 					shown={light}
 					chosen={!!light}
 					onChoose={(file) => choose('light', file)}
-					onRemove={() => change({ light: null })}
+					onRemove={() => remove('light')}
 				/>
 				<LogoField
 					name="dark"
@@ -396,7 +402,7 @@ function LogoForm() {
 					chosen={!!dark}
 					disabled={!light}
 					onChoose={(file) => choose('dark', file)}
-					onRemove={() => change({ dark: null })}
+					onRemove={() => remove('dark')}
 				/>
 				{state.error && <Notice tone="error">{state.error}</Notice>}
 				<div className="row">
