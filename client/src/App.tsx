@@ -14,6 +14,7 @@ import { openNew, type Target } from './draft'
 import { FolderPage } from './FolderPage'
 import { GuidesPage } from './GuidesPage'
 import { HomePage } from './HomePage'
+import { InstanceSettingsPage } from './InstanceSettings'
 import { usePhone } from './media'
 import { ArchivedPage, ProjectPage, SettingsPage } from './ProjectPages'
 import { startLive } from './live'
@@ -221,6 +222,8 @@ export function App() {
 		} else page = <NotFound />
 	} else if (root === 'guides') {
 		page = <GuidesPage key={first} topic={first} />
+	} else if (root === 'settings') {
+		page = <InstanceSettingsPage />
 	} else if (root === 'p') {
 		// It may be newer than what is held
 		page = (

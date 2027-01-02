@@ -3,7 +3,8 @@ import { fail } from './errors'
 import { FIELD_TYPES } from './field-types'
 import { TOPICS } from '../guides'
 import * as L from './limits'
-import { ID_LENGTH, TOKEN_LENGTH } from './shared'
+import { ID_LENGTH, nameKey, TOKEN_LENGTH } from './shared'
+import { TEMPLATE_COLLECTIONS } from './template'
 
 export const folderName = z
 	.string()
@@ -87,7 +88,9 @@ export const createProject = z.object({
 	template: z
 		.boolean()
 		.optional()
-		.describe('Create starter folders and collections (default true)'),
+		.describe(
+			"Create the starter folders and collections from this knowledge base's settings (default true)",
+		),
 })
 
 export const updateProject = z.object({
@@ -102,6 +105,27 @@ export const updateProject = z.object({
 })
 
 export const projectOnly = z.object({ project: projectRef })
+
+export const updateTemplate = z.object({
+	folders: z
+		.array(z.object({ name: folderName, description: description.default('') }))
+		.max(L.MAX_TEMPLATE_FOLDERS)
+		.superRefine((folders, issues) => {
+			const seen = new Set<string>()
+			for (const { name } of folders) {
+				if (seen.has(nameKey(name))) {
+					issues.addIssue({
+						code: 'custom',
+						message: `Two folders are named "${name}"`,
+					})
+				}
+				seen.add(nameKey(name))
+			}
+		}),
+	collections: z
+		.array(z.enum(TEMPLATE_COLLECTIONS.map((c) => c.name)))
+		.transform((names) => [...new Set(names)]),
+})
 
 export const createFolder = z.object({
 	project: projectRef,

@@ -69,6 +69,7 @@ export function Sidebar({
 			</div>
 			<footer>
 				<Link href="/guides">Guides</Link>
+				<Link href="/settings">Settings</Link>
 				{me?.auth === 'access' && (
 					<button type="button" onClick={() => void confirmSignOut()}>
 						Sign out

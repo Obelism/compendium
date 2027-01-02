@@ -9,8 +9,9 @@ import {
 import { fail } from './errors'
 import { buildFields } from './fields'
 import * as s from './schemas'
+import { getTemplate } from './settings'
 import { SHARED_SLUG } from './shared'
-import { TEMPLATE_COLLECTIONS, TEMPLATE_FOLDERS } from './template'
+import { templateCollections, type Template } from './template'
 
 export type ProjectRow = {
 	id: string
@@ -74,8 +75,13 @@ const slugify = (name: string) =>
 		.slice(0, 50)
 		.replace(/^-+|-+$/g, '')
 
-function templateStatements(ctx: Context, projectId: string, at: string) {
-	const folders = TEMPLATE_FOLDERS.map((folder, position) =>
+function templateStatements(
+	ctx: Context,
+	template: Template,
+	projectId: string,
+	at: string,
+) {
+	const folders = template.folders.map((folder, position) =>
 		ctx.db
 			.prepare(
 				'INSERT INTO folders (id, project_id, name, name_key, description, position, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7)',
@@ -90,7 +96,7 @@ function templateStatements(ctx: Context, projectId: string, at: string) {
 				at,
 			),
 	)
-	const collections = TEMPLATE_COLLECTIONS.map((collection) =>
+	const collections = templateCollections(template).map((collection) =>
 		ctx.db
 			.prepare(
 				'INSERT INTO collections (id, project_id, name, name_key, description, fields, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7)',
@@ -121,11 +127,12 @@ export async function createProject(ctx: Context, input: unknown) {
 			SELECT ?2, ?1, ?3, ?4, ?5, ?6, ?6 WHERE ?1 IS NULL OR ${MAY_BE_PARENT}`,
 		)
 		.bind(parent?.id ?? null, id, slug, data.name, data.description ?? '', at)
+	const template = data.template === false ? null : await getTemplate(ctx)
 	let created: number | undefined
 	try {
 		const results = await ctx.db.batch([
 			insert,
-			...(data.template === false ? [] : templateStatements(ctx, id, at)),
+			...(template ? templateStatements(ctx, template, id, at) : []),
 		])
 		created = results[0]?.meta.changes
 	} catch (error) {

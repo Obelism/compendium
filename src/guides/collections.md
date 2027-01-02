@@ -28,7 +28,7 @@ If `truncated` is true, call again with `next_cursor` as `cursor` and the same f
 
 ## Adding rows
 
-Use `create_document` with `collection`, not `folder`. Give fields by name:
+Use `create_document` with `collection`, not `folder`. Give fields by name, with the options the overview lists:
 
 ```json
 {

@@ -28,6 +28,7 @@ const TABLES = {
 	collections: ['id'],
 	documents: ['id'],
 	revisions: ['document_id', 'version'],
+	settings: ['key'],
 }
 const SEARCH = 'documents_fts'
 const SEARCH_COLUMNS = ['title', 'body', 'tags', 'props']

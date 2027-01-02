@@ -52,6 +52,13 @@ api.get('/me', (c) =>
 
 api.get('/guides', (c) => c.json({ guides: GUIDES }))
 
+api.get('/settings/template', async (c) =>
+	c.json(await service.getTemplate(ctx(c))),
+)
+api.put('/settings/template', async (c) =>
+	c.json(await service.updateTemplate(ctx(c), await body(c))),
+)
+
 api.get('/sync', async (c) =>
 	c.json(await service.syncSnapshot(ctx(c), c.req.query())),
 )
