@@ -4,6 +4,7 @@
 - Every document write goes through `write()` in `documents.ts`: new version, revision and search row in one batch. Don't update `documents` elsewhere.
 - One deployment per owner: nothing owner-specific in the repository. Each instance is a block in `instances.jsonc`, which git ignores and which never contains secrets.
 - The guides in `src/guides/` tell agents how the tools behave: a behaviour change to a tool updates its guide.
+- The docs for people who run it are at https://www.obelism.studio/docs/compendium, written in Obelism Content, not here. A change to setup, settings, tools or limits needs a change there: say so in the pull request.
 - Markdown is untrusted input. No raw HTML, keep the CSP strict.
 - Schema changes are new files in `migrations/`, never edits. A new table also goes in `scripts/lib/backup.mjs`; backup and restore refuse tables they don't know.
 - `docker/` runs under plain Node (no TypeScript). Its `miniflare` version matches the root one, and `compatibilityDate` in `docker/server.mjs` matches `wrangler.jsonc`.
